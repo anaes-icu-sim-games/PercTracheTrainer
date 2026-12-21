@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "notice": "Feedback is anonymous and voluntary. The game gives your device a random code and stores only that, never your name or login. Please do not type names, patient details or anything else that could identify a person.",
+    "submit_path": "/pdt/api/submit",
+    "server_url": "",
+    "_server_url_help": "Leave empty when the API is on the same site as the game (web build). Set it, e.g. https://feedback.example.org, if the API lives elsewhere, or for a desktop build that should send to a server. Empty on desktop = save on this computer only.",
+    "max_free_text": 600
+  },
+  "pre": {
+    "experience_question": "What is your experience of percutaneous tracheostomy?",
+    "experience_options": [
+      "Never seen one",
+      "Observed one or more",
+      "Assisted with one or more",
+      "Performed under supervision",
+      "Performed independently"
+    ],
+    "role_question": "Your role (optional)",
+    "role_options": [
+      "Prefer not to say",
+      "Doctor in training",
+      "Consultant or SAS doctor",
+      "ACCP or nurse",
+      "Medical student",
+      "Other"
+    ],
+    "confidence_question": "Before using the simulator, how confident would you feel performing a percutaneous tracheostomy under supervision? (1 = not at all, 10 = completely)",
+    "intro": "If this is your first time using the simulator, please answer up to three quick questions (all optional) before you start. If you have already answered them on another device, press Skip."
+  },
+  "post": {
+    "confidence_question": "After using the simulator today, how confident would you feel performing a percutaneous tracheostomy under supervision? (1 = not at all, 10 = completely)",
+    "likert_scale": [
+      "Strongly disagree",
+      "Disagree",
+      "Neutral",
+      "Agree",
+      "Strongly agree"
+    ],
+    "likert_items": [
+      {
+        "id": "realism",
+        "text": "The anatomy looked realistic enough to learn from."
+      },
+      {
+        "id": "ett_withdrawal",
+        "text": "It helped me to understand how to withdraw and position the ETT safely before the needle goes in."
+      },
+      {
+        "id": "angle_entry",
+        "text": "It helped me to understand how needle entry changed with angle and insertion point."
+      },
+      {
+        "id": "feedback_clear",
+        "text": "The feedback told me clearly what I did wrong and why."
+      },
+      {
+        "id": "ease_of_use",
+        "text": "It was easy to use."
+      },
+      {
+        "id": "sequence_useful",
+        "text": "The sequence practice (\"what do you do next?\") was useful for learning the order of the procedure."
+      },
+      {
+        "id": "emergency_relevance",
+        "text": "The emergency drills felt relevant to real practice."
+      },
+      {
+        "id": "recommend",
+        "text": "I would recommend it to a colleague before their first percutaneous tracheostomy."
+      }
+    ],
+    "free_text": [
+      {
+        "id": "helped",
+        "text": "What helped you most?"
+      },
+      {
+        "id": "confusing",
+        "text": "What was confusing or unrealistic?"
+      },
+      {
+        "id": "missing",
+        "text": "What is missing?"
+      }
+    ],
+    "intro": "Give feedback on what you have tried today. You can fill this in as many times as you like: each time you use the simulator and try different parts. Answer as many or as few questions as you like: nothing is required.",
+    "parts_question": "Which parts did you try today? (tick all that apply)",
+    "parts_options": [
+      {
+        "id": "learn",
+        "text": "Learn the technique"
+      },
+      {
+        "id": "sequence",
+        "text": "Sequence practice"
+      },
+      {
+        "id": "sim",
+        "text": "Simulator"
+      },
+      {
+        "id": "emergency",
+        "text": "Emergency drills"
+      }
+    ]
+  }
+}

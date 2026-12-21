@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "technique": "TRACOE experc Set twist (single-step experc dilator with guiding catheter, TRACOE twist tube) with bronchoscopic guidance",
+    "review_status": "Version 1.0, December 2026.",
+    "sources": [
+      "Faculty of Intensive Care Medicine and Intensive Care Society: Guidance For Tracheostomy Care (August 2020), section 5 Insertion and section 6 Tube types",
+      "TRACOE experc Set twist instructions for use (dilation set REF 520 with TRACOE twist tube; Atos Medical / TRACOE), read via the manuals.online copy; Atos TRACOE instructions 801584 v1.0 (2021) refers to the component IFUs",
+      "Atos Medical 'How to use the TRACOE experc Dilation Set' step-by-step guide",
+      "Danish guidelines for percutaneous dilatational tracheostomy in the ICU (Danish Society of Intensive Care Medicine, 2015)",
+      "Items marked 'General practice' come from common teaching practice and must be checked against local protocol"
+    ],
+    "patient": "46-year-old man on ICU, intubated and ventilated for a reduced GCS from a metabolic cause. Day 9. Multidisciplinary decision for tracheostomy documented; trial of extubation not possible. PEEP 8, FiO2 0.40, BMI 26."
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "name": "1. Decide and prepare"
+    },
+    {
+      "id": "p2",
+      "name": "2. Prepare equipment"
+    },
+    {
+      "id": "p3",
+      "name": "3. Airway and site"
+    },
+    {
+      "id": "p4",
+      "name": "4. Access and guidewire"
+    },
+    {
+      "id": "p5",
+      "name": "5. Dilate"
+    },
+    {
+      "id": "p6",
+      "name": "6. Insert the tube"
+    },
+    {
+      "id": "p7",
+      "name": "7. After the procedure"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "phase": "p1",
+      "title": "Check indication and contraindications",
+      "action": "Check indication and contraindications before anything else",
+      "detail": "Before you start:\n• Planned procedure in an intubated adult\n• Decision made by the multidisciplinary team and documented by a senior clinician (FICM)\n• Consider whether a trial of extubation is possible first (NCEPOD)\n\nFrom the TRACOE manufacturer's instructions for the experc Set twist:\n\nAbsolute contraindications:\n• Emergency airway access\n• Children\n• Infection or malignancy at the puncture site\n• Unstable cervical spine fracture\n• Landmarks that cannot be identified with certainty\n\nRelative contraindications:\n• Enlarged thyroid\n• Previous neck surgery (e.g. thyroidectomy)\n• Increased bleeding tendency\n• Unusually deep trachea (e.g. obesity): may need an extra-long tube\n\nOther situations which may favour a surgical tracheostomy over a PDT (FICM):\n• Bleeding expected, especially from an identified vessel\n• Head and neck cancer, burns, recent neck surgery or cervical spine injury\n• Raised intracranial pressure (relative, because of positioning)",
+      "why": "PDT is the highest-risk elective procedure on an ICU (FICM). Most harm is predictable and is prevented by selecting the right patient and the right technique.",
+      "source": "FICM/ICS 2020 sections 4 and 5; TRACOE experc Set twist instructions for use Contraindications; Danish Guideline, Contraindications",
+      "safety_critical": true,
+      "distractors": [
+        "Proceed if the patient has been ventilated for over a week, whatever else is going on",
+        "Check only the platelet count",
+        "Check the contraindications after consent has been confirmed"
+      ]
+    },
+    {
+      "id": "s02",
+      "phase": "p1",
+      "title": "Consent, team roles and help",
+      "action": "Confirm documented consent and name the team roles",
+      "detail": "Consent is mandatory (FICM); most patients lack capacity, so it usually involves the family. Staff introduce themselves by name and role: airway operator, airway assistant, tracheostomy operator and runner, with a team leader who ideally has no other role. Know how and where to summon extra anaesthetic and surgical help. For higher-risk cases (clotting or anatomical problems), time the procedure so surgical colleagues are on site.",
+      "why": "Airway loss and haemorrhage are the main causes of death in PDT. A named team, with a leader free to watch the whole picture, and help already arranged, turns a crisis into a rehearsed response.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Consent and preparation; Staff preparation; Danish Guideline, Team",
+      "safety_critical": true,
+      "distractors": [
+        "Start with one operator and call for help only if something goes wrong",
+        "Skip consent because the patient lacks capacity",
+        "Let the tracheostomy operator also act as team leader"
+      ]
+    },
+    {
+      "id": "s03",
+      "phase": "p1",
+      "title": "Check clotting and respiratory suitability",
+      "action": "Check clotting, anticoagulants and antiplatelets, and that the oxygen and PEEP requirements are suitable",
+      "detail": "Do these checks before you change anything on the ventilator:\n• Check clotting, anticoagulant and antiplatelet agents\n• These do not automatically rule out PDT, but discuss with surgical colleagues (FICM)\n• Check the patient's oxygen and PEEP requirements are suitable for the procedure, using your unit's criteria",
+      "why": "Bleeding and hypoxia are the commonest early complications, and both are partly preventable if they are spotted beforehand.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; TRACOE experc Set twist instructions for use Contraindications (bleeding tendency); Danish Guideline",
+      "safety_critical": true,
+      "distractors": [
+        "Ignore anticoagulants if the platelet count is normal",
+        "Leave the clotting check until after the tube is in",
+        "Skip the respiratory review if the saturations are normal"
+      ]
+    },
+    {
+      "id": "s04",
+      "phase": "p1",
+      "title": "Position the patient",
+      "action": "Position per local protocol: usually a shoulder roll with the neck extended",
+      "detail": "• Follow your local protocol for positioning\n• Most operators extend the neck with a shoulder roll, which brings the trachea forward\n• Check the cervical spine is not unstable before extending\nHead-up tilt: guidance varies\n• FICM: about 30 degrees head-up, with the patient moved towards the operator's side\n• TRACOE instructions: 30 to 40 degrees head-up\n• Atos guide: bed flat",
+      "why": "Extension brings the trachea forward and makes the rings easier to identify; head-up tilt reduces bleeding.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; TRACOE experc Set twist instructions for use Preparation step 4; Atos PDT step-by-step guide step 1; Danish Guideline, Positioning",
+      "safety_critical": false,
+      "distractors": [
+        "Flex the neck forward to open the airway",
+        "Place the patient flat with no pillow and the head turned to the side",
+        "Place the patient sitting fully upright"
+      ],
+      "note": "FICM recommends about 30 degrees head-up and the TRACOE instructions 30 to 40 degrees; the Atos step-by-step guide says bed flat. Local protocol decides."
+    },
+    {
+      "id": "s05",
+      "phase": "p1",
+      "title": "Anaesthesia, paralysis and haemodynamic plan",
+      "action": "Plan general anaesthesia with neuromuscular blockade, and name who watches the vital signs",
+      "detail": "• General anaesthesia with neuromuscular blockade: airway manipulation is very stimulating (FICM, Danish)\n• Consider depth of anaesthesia monitoring for the procedure\n• Opiate and sedative doses may need increasing, and a vasopressor may be needed between periods of stimulation (FICM)\n• Ensure neuromuscular blockade has resolved before any reduction in sedation\n• Name one team member to watch the vital signs, and agree the limits and the actions if they are crossed\n• Avoid inhalational agents because of gas leak (Danish)",
+      "why": "A coughing or moving patient is the setting for posterior wall injury and damage to the bronchoscope; agreed limits mean deterioration is acted on, not just noticed.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; Danish Guideline, Anaesthesia",
+      "safety_critical": true,
+      "distractors": [
+        "Continue the current sedation and start if the patient looks comfortable",
+        "Use an inhalational agent to deepen anaesthesia",
+        "Wake the patient slightly so they can cough if the airway is irritated"
+      ]
+    },
+    {
+      "id": "s05a",
+      "phase": "p1",
+      "title": "Stop and aspirate enteral feed",
+      "action": "Stop the enteral feed and aspirate the gastric contents",
+      "detail": "• Stop the enteral feed and aspirate the nasogastric tube before any airway manipulation\n• Follow your local protocol for when to stop the feed\n• Keep the fasting time short: prolonged fasting is probably unnecessary in the critically ill and can upset glucose control (FICM)",
+      "why": "Reduces the risk of aspiration when the ETT is withdrawn and the cuff is near the cords.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; local protocol",
+      "safety_critical": false,
+      "distractors": [
+        "Keep the feed running throughout",
+        "Fast the patient for 12 hours beforehand",
+        "Aspirate the stomach after the tube is in"
+      ]
+    },
+    {
+      "id": "s06",
+      "phase": "p1",
+      "title": "Checklist and verbalised plan (LocSSIP)",
+      "action": "Run the LocSSIP checklist and say the plan out loud",
+      "detail": "• Use the WHO Surgical Safety Checklist, adapted locally into a LocSSIP (Danish; FICM/ICS and NTSP templates)\n• Say the plan for the upper airway out loud\n• Agree the number of tracheal puncture attempts\n• Agree the order after insertion: endoscopic confirmation of the tube position, then suction, then ventilation\n• Agree who will be called for help, the plan for unexpected bleeding, and what happens if the tracheostomy tube cannot be inserted (FICM)",
+      "why": "Checklists and a shared, spoken plan improve team performance under stress; many reported tracheostomy incidents were predictable.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Prepare for difficulty; Danish Guideline, Confirmation and monitoring",
+      "safety_critical": true,
+      "distractors": [
+        "Brief the team only if the patient is high risk",
+        "Agree the bleeding plan if bleeding happens",
+        "Skip the checklist because the team does this regularly"
+      ]
+    },
+    {
+      "id": "s07",
+      "phase": "p2",
+      "title": "Equipment, screens and monitoring",
+      "action": "Check the airway trolley, spare ETT, tube sizes, endoscope, insertion kit and monitoring",
+      "detail": "Airway:\n• Difficult airway trolley in the room\n• Check the documentation from the last intubation: grade, device used, any difficulty\n• Be aware the airway may have changed since intubation: swelling, bleeding, secretions\n• Videolaryngoscope is first line for all airway procedures, as it is for tracheal intubation (DAS 2025), with the screen visible to the team if possible\n• A new ICU ETT with subglottic suction ready: same size and one size smaller. If the needle punctures the cuff or the ETT comes out, the tube in the patient has softened from body heat and is hard to reinsert\n\nTracheostomy tubes:\n• Planned size, plus one size smaller and one size larger\n\nBronchoscopy and monitoring:\n• Bronchoscope with the image tested, screen visible to the whole team\n• End-tidal CO2 (mandatory for any airway manipulation)\n• Vital signs with audible SpO2, and a visible timer\n• A limited surgical set (FICM)\n\nCheck the TRACOE sets:\n• Dilation set: scalpel, syringe, 14 G cannula with Teflon catheter, nitinol guidewire with inserter, short 14 Fr dilator, guiding catheter with safety stop, experc dilator\n• Tube set: TRACOE twist tube on its atraumatic inserter, inner cannulas, obturator, neck strap, gel\n• Test the tube cuff for leaks, then deflate it while pushing it towards the flange\n• Confirm the wire passes freely through the short 14 Fr dilator",
+      "why": "Finding a missing or faulty item with the airway open is dangerous. A spare ETT matters because a warmed ETT is soft and hard to reinsert if it is punctured or displaced.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Equipment preparation; TRACOE experc Set twist instructions for use Set contents and Preparation; Difficult Airway Society 2025 guidelines for unanticipated difficult tracheal intubation in adults (videolaryngoscopy first line)",
+      "safety_critical": false,
+      "distractors": [
+        "Open the kit and check items as they are needed",
+        "Turn the capnograph off to reduce alarms",
+        "Keep the videolaryngoscope screen facing the airway operator only"
+      ]
+    },
+    {
+      "id": "s08",
+      "phase": "p2",
+      "title": "Lubricate the tube on its inserter",
+      "action": "Lubricate the silicone sleeve and the tube, which comes mounted on its atraumatic inserter",
+      "detail": "The TRACOE twist tube comes mounted on an atraumatic inserter with a silicone sleeve. Lubricate the sleeve and the tube with the gel provided, and make sure the cuff is fully deflated. Use a cuffed, non-fenestrated tube compatible with the kit; FICM recommends tubes with a subglottic suction port as standard. Obese patients or those with neck swelling may need a tube with a longer proximal length.",
+      "why": "A badly fitting or poorly lubricated tube catches on the stoma and the tracheal wall.",
+      "source": "TRACOE experc Set twist instructions for use Tube insertion step 1; FICM/ICS 2020 Tracheostomy Care, section 5; FICM/ICS 2020 section 6 Tube types",
+      "safety_critical": false,
+      "distractors": [
+        "Remove the inserter and lubricate the bare tube",
+        "Load the tube onto the experc dilator",
+        "Lubricate the guidewire only"
+      ]
+    },
+    {
+      "id": "s09",
+      "phase": "p3",
+      "title": "Palpate landmarks and mark the site",
+      "action": "Palpate the cricoid and rings, use ultrasound if trained, and mark the site between the 2nd and 3rd or 3rd and 4th rings",
+      "detail": "• Palpate the thyroid notch and cricoid\n• Feel for pulsation over the site and the track below it: an identified vessel means a surgical approach is usually more appropriate (FICM)\n• Ultrasound is advocated for those trained to use it, to identify vessels and the depth from skin to trachea (FICM)\n• Aim between the 2nd and 3rd, or 3rd and 4th, tracheal rings, in the midline (UK practice)\n• TRACOE instructions: 2nd to 3rd or 3rd to 4th space",
+      "why": "Too high risks stenosis, too low risks erosion into mediastinal vessels. Midline matters for the posterior wall and vessels.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation and Surgical or percutaneous; TRACOE experc Set twist instructions for use Puncture step 1; Danish Guideline",
+      "safety_critical": true,
+      "note": "FICM and the Danish Guideline name the 2nd to 3rd space; 3rd to 4th is also used in UK practice.",
+      "distractors": [
+        "Choose the site just below the thyroid notch, above the cricoid",
+        "Use the sternal notch as the main landmark and puncture just above it",
+        "Mark the site to the side of the midline to avoid the thyroid"
+      ]
+    },
+    {
+      "id": "s10",
+      "phase": "p3",
+      "title": "Sterile preparation and drape",
+      "action": "Clean the neck with antiseptic and drape sterile",
+      "detail": "Strict aseptic technique is required. Prep and drape the anterior neck while keeping the airway and bronchoscope accessible.",
+      "why": "Stomal infection is a recognised complication and the TRACOE instructions requires strict asepsis.",
+      "source": "TRACOE experc Set twist instructions for use Preparation step 5",
+      "safety_critical": false,
+      "distractors": [
+        "Clean the skin only at the marked site",
+        "Drape the whole face so the airway is covered",
+        "Skip draping if the incision is short"
+      ]
+    },
+    {
+      "id": "s11",
+      "phase": "p3",
+      "title": "Infiltrate local anaesthetic",
+      "action": "Infiltrate local anaesthetic with adrenaline from skin down to the trachea",
+      "detail": "Check allergies and intolerances before giving any drug (FICM). Infiltrate from skin to the anterior tracheal wall with local anaesthetic containing adrenaline; the vasoconstrictor reduces bleeding from the superficial tissues.",
+      "why": "Reduces bleeding from the incision and provides analgesia.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; Danish Guideline, Technique step 3; TRACOE experc Set twist instructions for use Puncture step 2",
+      "safety_critical": false,
+      "distractors": [
+        "Inject only into the skin surface",
+        "Use local anaesthetic without adrenaline so the wound is easy to see",
+        "Inject deep into the thyroid isthmus"
+      ]
+    },
+    {
+      "id": "s12a",
+      "phase": "p3",
+      "title": "Set the ventilator for the procedure",
+      "action": "Ventilate on 100% oxygen and adjust the mode before the airway is manipulated",
+      "detail": "• Ventilate on 100% oxygen\n• Adjust the ventilator mode for the procedure, per local practice (FICM suggests considering a volume-controlled or volume-guaranteed mode)\n• The bronchoscope in the ETT impairs ventilation, so adjust before you start\n• Keep capnography running throughout",
+      "why": "The ETT is about to be withdrawn and the bronchoscope partly blocks it, so the patient needs an oxygen reserve and stable ventilation before the airway is touched.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Patient preparation; Danish Guideline",
+      "safety_critical": true,
+      "distractors": [
+        "Increase PEEP to 20 to keep the lungs recruited during the procedure",
+        "Reduce FiO2 to 0.4 to avoid absorption atelectasis",
+        "Keep the usual ICU settings: the bronchoscope does not affect ventilation"
+      ]
+    },
+    {
+      "id": "s13",
+      "phase": "p3",
+      "title": "Withdraw the endotracheal tube under vision",
+      "action": "With the airway operator, deflate the ETT cuff, withdraw the ETT to just below the vocal cords, then re-inflate the cuff",
+      "detail": "• Suction the oropharynx\n• Suction the subglottic port of the ETT\n• Deflate the cuff and withdraw the ETT until the cuff is just below the vocal cords, so the needle cannot pierce it\n• Re-inflate the cuff, check its pressure and adjust ventilation (TRACOE instructions, Atos guide)\n• Videolaryngoscope is first line for all airway procedures, as it is for tracheal intubation (DAS 2025), with the screen visible to the team if possible\n• Keep ventilating with capnography running throughout\n• The airway operator keeps hold of the ETT\n• If the ETT comes out or is punctured, reintubate with the videolaryngoscope and the new ICU ETT",
+      "why": "The needle must not impale the ETT or the bronchoscope. The cuff must still seal the airway and the tube must stay within the trachea.",
+      "source": "TRACOE experc Set twist instructions for use Preparation step 6; Atos PDT step-by-step guide step 7; Danish Guideline, Technique step 1; FICM/ICS 2020 Tracheostomy Care, section 5 Equipment preparation; Difficult Airway Society 2025 guidelines for unanticipated difficult tracheal intubation in adults",
+      "safety_critical": true,
+      "distractors": [
+        "Remove the ETT completely and ventilate through the stoma",
+        "Leave the ETT where it is, below the puncture site",
+        "Withdraw the ETT above the vocal cords to give more room"
+      ]
+    },
+    {
+      "id": "s12",
+      "phase": "p3",
+      "title": "Make the skin incision",
+      "action": "Make the skin incision at the marked site; blunt dissection is optional",
+      "detail": "• The ETT has already been withdrawn\n• Make a midline skin incision at the marked site\n• TRACOE instructions: 1.5 to 2 cm\n• Danish Guideline: 8 to 12 mm, as short as possible\n• Blunt dissection down to the anterior tracheal wall is optional",
+      "why": "The incision must allow the tube to pass without tearing but should not be larger than needed.",
+      "source": "TRACOE experc Set twist instructions for use Puncture step 2; Atos PDT step-by-step guide step 8; Danish Guideline, Technique step 4",
+      "safety_critical": false,
+      "note": "The TRACOE instructions says 1.5 to 2 cm; the Danish Guideline says 8 to 12 mm. Local protocol decides.",
+      "distractors": [
+        "Make a long vertical incision from the cricoid to the sternal notch",
+        "Make a stab incision through to the anterior tracheal wall, as for emergency front-of-neck access",
+        "Skip the skin incision and puncture straight through the skin"
+      ]
+    },
+    {
+      "id": "s14",
+      "phase": "p4",
+      "title": "Puncture the trachea in the midline",
+      "action": "Insert the cannula vertically in the midline, aspirating, then tilt it so the tip aims caudally",
+      "detail": "• Partly fill the syringe with saline or water\n• Insert the 14 G cannula vertically in the midline, directed posteriorly, aspirating as you go\n• Stop as soon as air bubbles appear in the syringe, and confirm the position on the bronchoscope\n• Then tilt so the cannula tip aims caudally, down the trachea towards the carina, at about 60 degrees to the anterior tracheal wall. Your hand and the syringe move towards the patient's head, not the feet\n• Puncture is usually between rings 2 and 3, or 3 and 4",
+      "why": "Midline puncture avoids lateral vessels. Bubbles plus vision confirm intratracheal position. Tilting caudally points the catheter, and so the wire, towards the carina.",
+      "source": "TRACOE experc Set twist instructions for use Puncture steps 1 and 3; Atos PDT step-by-step guide steps 5, 9 to 11",
+      "safety_critical": true,
+      "distractors": [
+        "Advance quickly without aspirating so the needle does not clog",
+        "Insert the needle off-midline to avoid the thyroid isthmus",
+        "Confirm entry with air bubbles alone, without the bronchoscope"
+      ]
+    },
+    {
+      "id": "s15",
+      "phase": "p4",
+      "title": "Confirm the needle is in the lumen",
+      "action": "Confirm free aspiration of air and see the needle tip in the tracheal lumen on the bronchoscope",
+      "detail": "Free bubbles of air on aspiration, with the needle tip seen in the lumen on the bronchoscope, confirm the position. The bronchoscope also shows whether the needle has passed through the ETT.",
+      "why": "Wire passed through the ETT or a false passage causes airway loss.",
+      "source": "TRACOE experc Set twist instructions for use Puncture step 3 (air bubbles); Atos PDT step-by-step guide step 6 (bronchoscopic guidance); Danish Guideline, Technique step 5",
+      "safety_critical": true,
+      "distractors": [
+        "Assume the needle is in the trachea if it went in easily",
+        "Confirm only with a chest X-ray later",
+        "Check the ETT position after the dilator has gone in"
+      ]
+    },
+    {
+      "id": "s16",
+      "phase": "p4",
+      "title": "Advance the Teflon catheter and reconfirm",
+      "action": "Withdraw the needle, advance the Teflon catheter a little further and reconfirm air aspiration",
+      "detail": "• Withdraw the needle\n• Advance the Teflon catheter a little further, posteriorly and caudally\n• Confirm air can still be aspirated",
+      "why": "Advancing the sheath gives a protected channel for the wire and a second chance to detect a false passage.",
+      "source": "TRACOE experc Set twist instructions for use Puncture step 4; Atos PDT step-by-step guide step 12",
+      "safety_critical": false,
+      "distractors": [
+        "Advance the catheter all the way to the posterior wall",
+        "Skip reconfirmation because the needle was already confirmed",
+        "Remove the catheter and re-insert the needle to full depth"
+      ]
+    },
+    {
+      "id": "s17",
+      "phase": "p4",
+      "title": "Pass the guidewire",
+      "action": "Retract the J-tip into the inserter, attach it to the catheter, and advance the wire to its first marking (about 10 cm), checking on the bronchoscope that it runs caudally",
+      "detail": "Pull the wire back into its inserter (about 8 cm) so the J-tip is straightened. Attach the inserter to the Teflon catheter and advance the wire to its first marking, about 10 cm. Confirm on the bronchoscope that it heads towards the carina. Replace a kinked wire.",
+      "why": "A wire that does not pass freely may be in a false passage. Forcing it risks injury and loss of the track.",
+      "source": "TRACOE experc Set twist instructions for use Guide wire steps 1 to 3; Atos PDT step-by-step guide step 13",
+      "safety_critical": true,
+      "distractors": [
+        "Force the wire if it meets resistance",
+        "Advance the wire without looking through the bronchoscope",
+        "Use the wire even if it has kinked"
+      ]
+    },
+    {
+      "id": "s18",
+      "phase": "p4",
+      "title": "Remove the Teflon catheter, keep the wire",
+      "action": "Withdraw the Teflon catheter over the wire while holding the wire in place",
+      "detail": "• Hold the wire at a fixed depth as the Teflon catheter comes out\n• Losing the wire means starting again",
+      "why": "The wire is the track for all the dilators and the tube.",
+      "source": "TRACOE experc Set twist instructions for use Guide wire step 3",
+      "safety_critical": false,
+      "distractors": [
+        "Pull the wire out with the catheter and re-pass it",
+        "Leave the Teflon catheter in place for the dilator",
+        "Release the wire once the catheter is out"
+      ]
+    },
+    {
+      "id": "s19",
+      "phase": "p5",
+      "title": "Pre-dilate with the short 14 Fr dilator",
+      "action": "Pass the short 14 Fr dilator over the wire with slight rotations, then remove it keeping the wire in place",
+      "detail": "Initial dilatation of the track. Keep the wire in position when the dilator is removed.",
+      "why": "Opens the track so the larger dilator passes smoothly.",
+      "source": "TRACOE experc Set twist instructions for use Dilation step 1; Atos PDT step-by-step guide step 14",
+      "safety_critical": false,
+      "distractors": [
+        "Skip the short dilator and go straight to the experc dilator",
+        "Advance the short dilator with no wire",
+        "Remove the wire together with the dilator"
+      ]
+    },
+    {
+      "id": "s20",
+      "phase": "p5",
+      "title": "Activate the hydrophilic coating",
+      "action": "Immerse the narrow end of the experc dilator in saline or water up to the MAXIMUM INSERTION mark, just before use",
+      "detail": "The hydrophilic coating is activated by wetting it, up to the MAXIMUM INSERTION mark, immediately before use.",
+      "why": "A dry coating gives much higher insertion force and risks injury.",
+      "source": "TRACOE experc Set twist instructions for use Dilation step 3; Atos PDT step-by-step guide step 15",
+      "safety_critical": false,
+      "distractors": [
+        "Cover the dilator in lubricating jelly",
+        "Leave the coating dry so it grips",
+        "Soak the whole dilator in antiseptic"
+      ]
+    },
+    {
+      "id": "s21",
+      "phase": "p5",
+      "title": "Position the guiding catheter",
+      "action": "Advance the guiding catheter over the wire until its safety stop is at skin level, and check the wire's proximal marking is at the end of the catheter",
+      "detail": "Push the guiding catheter, safety-stop end first as the arrow shows, along the wire until the safety stop reaches the skin. The wire's proximal marking must be visible at the catheter's proximal end. Never let the catheter tip project beyond the wire tip. The Atos step-by-step guide slides the guiding catheter and experc dilator on together, pre-assembled.",
+      "why": "The safety stop and the wire marking control how deep the catheter and dilator go, protecting the posterior wall.",
+      "source": "TRACOE experc Set twist instructions for use Dilation step 2 and Warnings; Atos PDT step-by-step guide steps 16 and 17",
+      "safety_critical": true,
+      "distractors": [
+        "Advance the guiding catheter until its tip is beyond the wire tip",
+        "Advance the experc dilator directly over the wire without the guiding catheter",
+        "Push the catheter in as far as it will go, past the safety stop"
+      ],
+      "note": "The TRACOE instructions passes the guiding catheter first then the dilator; the step-by-step guide slides them on pre-assembled. Either way, the safety stop must sit at skin level."
+    },
+    {
+      "id": "s22",
+      "phase": "p5",
+      "title": "Dilate the track",
+      "action": "Advance the experc dilator over the guiding catheter to the safety stop, following its curve and working it gently back and forth under bronchoscopic view, until the 38 Fr mark is seen in the lumen",
+      "detail": "Advance the dilator with controlled forward and back movements until the opening is somewhat bigger than the tube's outer diameter, lowering the handle as it goes in so the tip follows the trachea down rather than pushing into the posterior wall. The 38 and 41 Fr marks are for orientation; the 38 Fr mark should be visible in the tracheal lumen on the bronchoscope. Never go beyond the MAXIMUM INSERTION mark, especially in small patients (about 150 cm or 50 kg or less). Avoid excessive rotation. Keep the guiding catheter and wire fixed. Watch the posterior wall throughout.",
+      "why": "Posterior wall injury is the main risk of dilatation. Excessive rotation can damage the trachea.",
+      "source": "TRACOE experc Set twist instructions for use Dilation steps 4 and 5 and Warnings; Atos PDT step-by-step guide steps 18 and 19; Danish Guideline, Bronchoscopy",
+      "safety_critical": true,
+      "distractors": [
+        "Screw the dilator in with repeated full rotations",
+        "Push the dilator past the MAXIMUM INSERTION mark to be sure the stoma is big enough",
+        "Dilate without looking through the bronchoscope"
+      ]
+    },
+    {
+      "id": "s23",
+      "phase": "p5",
+      "title": "Remove the dilator",
+      "action": "Remove the experc dilator only, leaving the guiding catheter and wire with the safety stop at skin level",
+      "detail": "Withdraw the experc dilator. The guiding catheter stays on the wire with its safety stop at skin level and the wire's proximal marking visible.",
+      "why": "The guiding catheter keeps the track open and guides the tube.",
+      "source": "TRACOE experc Set twist instructions for use Removing the dilator",
+      "safety_critical": false,
+      "distractors": [
+        "Remove the dilator, guiding catheter and wire together",
+        "Leave the dilator in and push the tube in beside it",
+        "Remove the wire and keep the guiding catheter"
+      ]
+    },
+    {
+      "id": "s24",
+      "phase": "p6",
+      "title": "Advance the loaded tube",
+      "action": "Push the tube on its inserter over the guiding catheter to the safety stop, then advance with a slight rotation until the flange reaches the skin",
+      "detail": "Push the inserter, carrying the tube, over the guiding catheter to the safety stop. Advance the unit with a slight rotational movement until the flange is at skin level. Hold the tube and inserter together, and keep the guiding catheter and wire fixed relative to the inserter.",
+      "why": "The guiding catheter and wire keep the tube on the dilated track. Letting them move risks a false passage.",
+      "source": "TRACOE experc Set twist instructions for use Tube insertion steps 2 to 4",
+      "safety_critical": true,
+      "distractors": [
+        "Remove the guiding catheter and wire first, then insert the tube",
+        "Insert the tube without its inserter",
+        "Twist the tube in with several full turns"
+      ]
+    },
+    {
+      "id": "s25",
+      "phase": "p6",
+      "title": "Remove the inserter and check the silicone sleeve",
+      "action": "Hold the flange, withdraw the inserter with the guiding catheter and wire, and check the silicone sleeve is still on the inserter",
+      "detail": "Fix the flange with one hand and withdraw the inserter, together with the guiding catheter and wire. Check the silicone sleeve is still on the inserter. If it is not, remove it from the airway straight away with the bronchoscope. Insert the inner cannula.",
+      "why": "A sleeve left in the airway is a foreign body that can obstruct the tube or a bronchus.",
+      "source": "TRACOE experc Set twist instructions for use Tube insertion steps 5 and 6",
+      "safety_critical": true,
+      "distractors": [
+        "Discard the inserter without looking at it",
+        "Remove only the wire and leave the inserter in the tube",
+        "Pull the tube back to make removing the inserter easier"
+      ]
+    },
+    {
+      "id": "s26",
+      "phase": "p6",
+      "title": "Confirm position, suction, then ventilate",
+      "action": "Confirm with the endoscope through the new tube, suction, then ventilate and confirm capnography",
+      "detail": "Follow the agreed order: endoscopic confirmation of the tube position, then suction, then ventilation (FICM). Inflate the cuff, connect the circuit and confirm sustained capnography. Make sure the capnograph is on the circuit connected to the new tracheostomy tube, not on the ventilator circuit still attached to the ETT (FICM). Block the low-pressure cuff at the lowest pressure that seals, typically 15 to 25 mbar (about 15 to 25 cmH2O). Never ventilate through the ETT once the tracheostomy cuff is blocked: the TRACOE instructions warns this risks emphysema.",
+      "why": "A tube in a false passage causes immediate airway loss, and capnography on the wrong circuit can give false reassurance.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Equipment preparation and Prepare for difficulty; TRACOE experc Set twist instructions for use After insertion steps 1 to 3 and Warnings",
+      "safety_critical": true,
+      "distractors": [
+        "Block the tracheostomy cuff and keep ventilating through the ETT while you check",
+        "Watch the capnograph on the ETT circuit while ventilating through the new tube",
+        "Confirm by listening for air at the stoma only"
+      ]
+    },
+    {
+      "id": "s27",
+      "phase": "p6",
+      "title": "Remove the endotracheal tube",
+      "action": "Remove the ETT only after the tracheostomy tube is confirmed and ventilating",
+      "detail": "Once ventilation through the tracheostomy tube is proven, remove the ETT.",
+      "why": "Removing the ETT too early removes your rescue route.",
+      "source": "TRACOE experc Set twist instructions for use After insertion step 2",
+      "safety_critical": true,
+      "distractors": [
+        "Remove the ETT as soon as the tube is in the skin",
+        "Leave the ETT in permanently",
+        "Remove the ETT before inflating the tracheostomy cuff"
+      ]
+    },
+    {
+      "id": "s28",
+      "phase": "p6",
+      "title": "Suction, check for bleeding, secure the tube",
+      "action": "Suction to check for bleeding or obstruction and secure the tube",
+      "detail": "Suction to look for bleeding or obstruction. Secure the tube well: displacement is the commonest and most significant problem with a new percutaneous tracheostomy (FICM). If sutures are used, record their purpose and when to remove them. Secure with the TRACOE neck strap and consider a wound dressing. Keep the head of the bed raised 30 to 40 degrees for about an hour (TRACOE instructions).",
+      "why": "Clot in the airway is a recognised cause of tube blockage.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Sign out; TRACOE experc Set twist instructions for use After insertion steps 4 and 5",
+      "safety_critical": false,
+      "distractors": [
+        "Leave suction until the patient is back on the ward",
+        "Secure the tube only with the cuff",
+        "Place three sutures through the flange"
+      ]
+    },
+    {
+      "id": "s29",
+      "phase": "p7",
+      "title": "Sign out: check position from the carina",
+      "action": "Check tube position and orientation with the patient in the nursing position, including the distance from the carina",
+      "detail": "Return the patient to the position they will be nursed in, then check and document tube position and orientation, including the distance from the carina (especially for adjustable-flange tubes). If the tube is inadequately positioned, change it now while the team and equipment are present; usually a larger or longer tube. A chest X-ray is not routinely required unless a complication is suspected (FICM).",
+      "why": "The insertion position (neck extended) differs from the nursing position, and a tube that is short or angled will displace.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Sign out",
+      "safety_critical": true,
+      "distractors": [
+        "Check position only in the insertion position",
+        "Leave a poorly positioned tube and change it tomorrow",
+        "Request a routine chest X-ray instead of looking"
+      ]
+    },
+    {
+      "id": "s30",
+      "phase": "p7",
+      "title": "Bedhead sign, plans and handover",
+      "action": "Complete the bedhead sign and hand over the sedation, ventilation and anticoagulation plans",
+      "detail": "The operator completes a bedhead sign (NTSP template), including any difficulty managing the upper airway. Review and confirm the sedation and ventilation plan, thromboprophylaxis or anticoagulation, and simple analgesia for when sedation is reduced. Give bedside staff clear care instructions, as after a theatre case. Keep continuous capnography and a plan for suspected displacement (FICM; Danish).",
+      "why": "Responders to an airway emergency need to know at a glance what kind of stoma it is and whether the upper airway was difficult.",
+      "source": "FICM/ICS 2020 Tracheostomy Care, section 5 Sign out; Danish Guideline, Confirmation and monitoring",
+      "safety_critical": true,
+      "distractors": [
+        "Fill in the bedhead sign only if there were complications",
+        "Leave the displacement plan to the ward staff",
+        "Stop capnography once the cuff is inflated"
+      ]
+    }
+  ]
+}

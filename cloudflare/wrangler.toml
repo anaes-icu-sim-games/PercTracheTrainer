@@ -1,0 +1,13 @@
+# Local testing only (npx wrangler dev). Not needed for the dashboard setup in CLOUDFLARE_SETUP.md.
+# Only needed for local testing or command-line deploys. The dashboard route needs no files.
+name = "pdt-feedback"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "http://127.0.0.1:8090"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pdt-feedback"
+database_id = "local-test"

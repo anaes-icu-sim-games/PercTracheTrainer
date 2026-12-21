@@ -1,0 +1,46 @@
+{
+  "short": "This is the initial version. For education only. You must follow all local guidance, and you should not undertake any task you are not competent to do or are not supervised to do. Built on UK and international guidance and manufacturers' instructions. Free to use for education, not for commercial use. Please acknowledge the original author, Matthew Palethorpe, in any future work.",
+  "sections": [
+    {
+      "heading": "Initial version",
+      "text": "This is version 1.0, the initial version of the trainer. Content will be updated as guidance changes and as feedback is received."
+    },
+    {
+      "heading": "For education only",
+      "text": "This trainer is for education only. It does not replace local policies, protocols, standard operating procedures or manufacturer instructions. You must follow all local guidance."
+    },
+    {
+      "heading": "Competence and supervision",
+      "text": "You should not undertake any procedure or task that you are not competent to perform, or that you are not appropriately supervised to do."
+    },
+    {
+      "heading": "Guidance followed",
+      "text": "The content follows UK guidance (FICM/ICS tracheostomy guidance, Difficult Airway Society (DAS) guidance and the National Tracheostomy Safety Project (NTSP, www.tracheostomy.org.uk) emergency algorithms), international guidance (the Danish Society of Intensive Care Medicine 2015 guideline for percutaneous dilatational tracheostomy, referred to as the Danish Guideline) and the manufacturers' instructions for use. Where sources differ, each is shown separately and labelled, and local protocol decides."
+    },
+    {
+      "heading": "3D trachea model",
+      "text": "The 3D trachea model (STL file) used to build this trainer was created for a physical 3D-printed PDT trainer. Development of the physical trainer is supported by a Difficult Airway Society (DAS) grant."
+    },
+    {
+      "heading": "Use, licence and acknowledgement",
+      "text": "Created by Matthew Palethorpe. This trainer may be used for education. It must not be used commercially. Any use, adaptation or future work based on it must acknowledge the original author, Matthew Palethorpe. The code and content are licensed under Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0). The 3D trachea model is all rights reserved and may not be extracted, copied or 3D printed separately."
+    },
+    {
+      "heading": "No affiliation",
+      "text": "This trainer is not affiliated with or endorsed by any manufacturer. Device names are used only to identify the equipment being taught."
+    }
+  ],
+  "references": [
+    "Madsen KR, Guldager H, Rewers M, Weber SO, Købke-Jacobsen K, White J; Danish Society of Anesthesiology and Intensive Care; Danish Society of Intensive Care Medicine. Danish Guidelines 2015 for percutaneous dilatational tracheostomy in the intensive care unit. Dan Med J. 2015;62(3):C5042. PMID: 25748872.",
+    "Faculty of Intensive Care Medicine and Intensive Care Society. Guidance for Tracheostomy Care. August 2020. https://www.ficm.ac.uk/sites/ficm/files/documents/2021-11/2020-08%20Tracheostomy_care_guidance_Final.pdf",
+    "Ahmad I, El-Boghdadly K, Iliff H, Dua G, Higgs A, Huntington M, Mir F, Nouraei SAR, O'Sullivan EP, Patel A, Rivett K, McNarry AF. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth. 2026;136(1):283-307. doi:10.1016/j.bja.2025.10.006",
+    "National Tracheostomy Safety Project (NTSP). Emergency tracheostomy and laryngectomy management algorithms and bedhead signs. https://www.tracheostomy.org.uk",
+    "Atos Medical / TRACOE medical GmbH. TRACOE experc Set twist (REF 520): instructions for use. Atos Medical document 801584, version 1.0; 2021.",
+    "Atos Medical. How to use the TRACOE experc Dilation Set: step-by-step guide.",
+    "Cook Medical. Ciaglia Blue Rhino G2 Advanced Percutaneous Tracheostomy Introducer Set: instructions for use."
+  ],
+  "credits": [
+    "Bronchoscope mucosa texture derived from the UAAL Dataset: Hao R, et al. figshare 2025, version 4, doi:10.6084/m9.figshare.26342779, licensed CC BY 4.0 (frames cropped, tiled and converted to textures). Paper: Hao R, et al. Sci Data. 2025;12:1907. doi:10.1038/s41597-025-06169-0",
+    "Built with the Godot Engine (MIT licence). Default font: Open Sans (SIL Open Font License)."
+  ]
+}

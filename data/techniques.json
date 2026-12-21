@@ -1,0 +1,33 @@
+{
+  "_help": "Techniques offered on the menu. The first is the default. Each has its own step list. 'dilator' values override params.dilator in sim.json for that technique.",
+  "techniques": [
+    {
+      "id": "tracoe_twist",
+      "name": "TRACOE experc Set twist",
+      "steps_file": "res://data/steps_tracoe_twist.json",
+      "dilator": {
+        "max_fr": 42,
+        "target_fr": 38,
+        "under_fr": 1,
+        "over_fr": 3,
+        "tube": "TRACOE twist size 8 tube",
+        "notes": "DRAFT. experc dilator: the TRACOE instructions gives orientation marks at 38 and 41 Fr, says the 38 Fr mark should be seen in the lumen, and says never go beyond the MAXIMUM INSERTION mark. max_fr 42 and the shape (taken from the Blue Rhino settings) are assumptions to check against the real dilator."
+      },
+      "sim": {
+        "dilate_title": "7c. Dilatation",
+        "dilate_intro": "The short 14 Fr dilator has opened the track. The guiding catheter is on the wire with its safety stop at the skin, and the experc dilator has been wetted up to its MAXIMUM INSERTION mark.\n\nAdvance it (W / S or the slider) and steer the handle (A / D or the slider). As it goes in, lower the handle towards the head so the tip follows the trachea down instead of pushing into the posterior wall. Work it gently until the 38 Fr mark is seen in the lumen. Do not pass the 41 Fr mark or the MAXIMUM INSERTION mark. Avoid excessive rotation.",
+        "target_text": "38 Fr mark in the lumen",
+        "over_text": "Past the 41 Fr orientation mark towards the MAXIMUM INSERTION mark: the stoma reached %d Fr. The TRACOE instructions says never go beyond the MAXIMUM INSERTION mark, especially in small patients.",
+        "remove_label": "Remove the experc dilator only, leaving the guiding catheter and wire",
+        "tube_intro": "The TRACOE twist tube is on its atraumatic inserter, lubricated. The guiding catheter and wire are in place with the safety stop at skin level. How do you insert it?"
+      }
+    },
+    {
+      "id": "blue_rhino",
+      "name": "Cook Ciaglia Blue Rhino",
+      "steps_file": "res://data/steps.json",
+      "dilator": {},
+      "sim": {}
+    }
+  ]
+}

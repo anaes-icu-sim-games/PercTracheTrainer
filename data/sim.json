@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "review_status": "Version 1.0, December 2026.",
+    "notes": "All lengths in mm. v = distance along the trachea from the lower border of the cricoid (positive = towards the carina). u = depth from the skin surface (positive = towards the back)."
+  },
+  "params": {
+    "ring0": 2.0,
+    "pitch": 5.0,
+    "ring_thick": 3.0,
+    "gap_window": 1.3,
+    "wall": 2.0,
+    "lumen_ap": 18.0,
+    "post_wall": 2.0,
+    "oesophagus_depth": 10.0,
+    "n_rings": 14,
+    "cricoid_top": -14.0,
+    "cords_v": -20.0,
+    "ett_tip_start": 40.0,
+    "ett_tip_withdrawn": 6.0,
+    "ett_tip_too_high": -35.0,
+    "ett_cuff_top_from_tip": 26.0,
+    "ett_teeth_cm_start": 22.0,
+    "ett_tip_min": -45.0,
+    "ett_tip_max": 45.0,
+    "ett_u0": 6.0,
+    "ett_u1": 16.0,
+    "needle_max": 90.0,
+    "angle_min": -40,
+    "angle_max": 60,
+    "angle_ok_min": 0,
+    "angle_ok_max": 30,
+    "angle_steep": 45,
+    "site_tol_mm": 2.5,
+    "midline_ok": 3.0,
+    "midline_bad": 6.0,
+    "dilator_target_frac": 0.55,
+    "lateral_max": 30,
+    "trachea_halfwidth": 13.6,
+    "trach_tube": {
+      "name": "size 8 cuffed",
+      "od_mm": 11.0,
+      "cuff_diameter": 22.0,
+      "cuff_length": 22.0,
+      "notes": "DRAFT. Outer diameter and cuff size approximated for a size 8 tube. Shape: distal limb 30 mm, 90 degree curve of radius 10 mm, proximal limb Da + 1 mm (longer in deep necks), loading dilator protruding 15 mm.",
+      "curve_radius": 10.0,
+      "curve_deg": 90,
+      "distal_length": 30.0,
+      "loader_protrusion": 15.0,
+      "angle_min": -100,
+      "angle_max": 25,
+      "start_angle": -80
+    },
+    "dilator": {
+      "tip_fr": 9,
+      "max_fr": 38,
+      "taper_len": 60.0,
+      "curve_radius": 45.0,
+      "curve_deg": 55,
+      "length": 130.0,
+      "target_fr": 36,
+      "under_fr": 2,
+      "over_fr": 3,
+      "tube": "size 8 cuffed tracheostomy tube",
+      "handle_min": -10,
+      "handle_max": 75,
+      "notes": "DRAFT. Blue Rhino shape and sizes approximated from product images. target_fr is the stoma size for the chosen tube (the black skin-level mark). Dilating more than over_fr above target is rated over-dilation."
+    },
+    "guidewire": {
+      "target_mm": 100,
+      "good_min": 85,
+      "good_max": 115,
+      "min_mm": 70,
+      "max_mm": 135,
+      "slider_max": 170,
+      "steep_resist_mm": 15,
+      "force_mm": 25,
+      "notes": "DRAFT. Length of J-wire in the airway beyond the sheath tip. Target 10 cm. Below min_mm the wire may pull out during dilatation; above max_mm it is deep in a main bronchus."
+    },
+    "sleeve_loss_chance": 0.2
+  },
+  "landmarks": [
+    {
+      "id": "thyroid_notch",
+      "name": "thyroid notch",
+      "x": 0.0,
+      "y": -55.0
+    },
+    {
+      "id": "cricothyroid",
+      "name": "cricothyroid membrane",
+      "x": 0.0,
+      "y": -19.0
+    },
+    {
+      "id": "cricoid",
+      "name": "cricoid cartilage",
+      "x": 0.0,
+      "y": -7.0
+    },
+    {
+      "id": "sternal_notch",
+      "name": "sternal notch",
+      "x": 0.0,
+      "y": 75.0
+    }
+  ],
+  "patients": [
+    {
+      "id": "std",
+      "name": "Standard anatomy",
+      "description": "Adult, BMI 24. Landmarks easily palpable. No hazards.",
+      "Da": 15.0,
+      "landmark_tol": 7.0,
+      "sternal_y": 75.0,
+      "hazards": [],
+      "case": "46-year-old man on ICU, intubated and ventilated for a reduced GCS from a metabolic cause. Day 9. Multidisciplinary decision for tracheostomy documented; trial of extubation not possible. FiO2 0.40, PEEP 8. Clotting normal, no anticoagulants. On enteral feed."
+    }
+  ],
+  "patients_later": [
+    {
+      "id": "isthmus",
+      "name": "Thyroid isthmus overlying rings 2 to 4",
+      "description": "Adult, BMI 27. The thyroid isthmus lies in front of the second to fourth rings. Ultrasound is the only way to see this before you puncture.",
+      "Da": 15.0,
+      "landmark_tol": 7.0,
+      "sternal_y": 75.0,
+      "hazards": [
+        {
+          "type": "isthmus",
+          "label": "Thyroid isthmus (vascular)",
+          "v0": 8.0,
+          "v1": 24.0,
+          "u0": 7.0,
+          "u1": 15.0,
+          "x0": -14.0,
+          "x1": 14.0,
+          "color": [
+            0.85,
+            0.45,
+            0.5,
+            0.75
+          ]
+        }
+      ],
+      "case": "Adult, day 10 of ventilation. Decision documented. FiO2 0.35, PEEP 6. Clotting normal; prophylactic low molecular weight heparin. On enteral feed."
+    },
+    {
+      "id": "vein",
+      "name": "Midline anterior jugular vein",
+      "description": "Adult, BMI 26. A large communicating vein crosses the midline just under the skin at the level of the second to third interspace.",
+      "Da": 15.0,
+      "landmark_tol": 7.0,
+      "sternal_y": 75.0,
+      "hazards": [
+        {
+          "type": "vein",
+          "label": "Anterior jugular vein",
+          "v0": 9.0,
+          "v1": 14.0,
+          "u0": 1.0,
+          "u1": 5.0,
+          "x0": -22.0,
+          "x1": 22.0,
+          "color": [
+            0.25,
+            0.4,
+            0.9,
+            0.85
+          ]
+        }
+      ],
+      "case": "Adult, day 8 of ventilation. Decision documented. FiO2 0.40, PEEP 8. Clotting normal. On enteral feed."
+    },
+    {
+      "id": "obese",
+      "name": "Obese, short neck",
+      "description": "Adult, BMI 38. Landmarks are hard to feel. The trachea is deeper, so the needle angle moves the entry point further.",
+      "Da": 28.0,
+      "landmark_tol": 11.0,
+      "sternal_y": 48.0,
+      "hazards": [],
+      "case": "Adult, BMI 38, day 11 of ventilation. Decision documented. FiO2 0.45, PEEP 10. Clotting normal. On enteral feed. Landmarks may be hard to feel (FICM: a surgical approach is usually more appropriate when landmarks are difficult to identify; discuss)."
+    },
+    {
+      "id": "artery",
+      "name": "Long neck, easy landmarks",
+      "description": "Adult, BMI 25. Landmarks easily palpable. Assess carefully before you commit.",
+      "Da": 15.0,
+      "landmark_tol": 7.0,
+      "sternal_y": 75.0,
+      "pulsatile": "You feel a pulsatile vessel in the midline low in the neck, over the planned track just above the sternal notch: a high-riding innominate artery. This is a contraindication to percutaneous tracheostomy.",
+      "hazards": [
+        {
+          "type": "artery",
+          "label": "High-riding innominate artery (pulsatile)",
+          "v0": 22.0,
+          "v1": 34.0,
+          "u0": 6.0,
+          "u1": 14.0,
+          "x0": -16.0,
+          "x1": 12.0,
+          "color": [
+            0.85,
+            0.12,
+            0.12,
+            0.85
+          ]
+        }
+      ],
+      "case": "Adult, day 9 of ventilation. Decision documented. FiO2 0.40, PEEP 8. Clotting normal. On enteral feed."
+    }
+  ],
+  "patients_later_note": "Not used by the game for now (one simulation model). Kept for possible later variants; the obese model needs a visibly different neck before it is re-enabled."
+}

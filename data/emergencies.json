@@ -1,0 +1,1225 @@
+{
+  "meta": {
+    "review_status": "Version 1.0, December 2026.",
+    "sources": [
+      "Faculty of Intensive Care Medicine and Intensive Care Society: Guidance For Tracheostomy Care (August 2020), sections 5 to 11",
+      "National Tracheostomy Safety Project (NTSP) emergency tracheostomy and laryngectomy algorithms and bedhead signs, referred to by the FICM guidance",
+      "Cook Medical Ciaglia Blue Rhino G2 Advanced instructions for use and TRACOE experc Set twist instructions for use (insertion scenarios are worded to fit either single-step technique)",
+      "Danish guidelines for PDT in the ICU (2015), complications and management section",
+      "General practice (flagged in the debrief where used)"
+    ],
+    "units": "EtCO2 in kPa (1 kPa = 7.5 mmHg). SpO2 %, HR /min, BP mmHg. Optional rr (breaths/min) sets the capnogram rate; 0 = apnoea or no ventilation detected. Optional obst (0 to 1) sets the capnogram shape: 0 normal, 1 severe obstructive shark fin; omitted = 0."
+  },
+  "scenarios": [
+    {
+      "id": "e1",
+      "title": "Desaturation during dilatation",
+      "intro": "You are partway through dilatation with the dilator in place over the wire. The patient was stable. The monitor begins to alarm.",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "SpO2 is falling and the ventilator shows a large leak with low expired tidal volumes. The capnograph trace is reduced (EtCO2 2.6 kPa). The airway operator says the view is poor.",
+          "vitals": {
+            "spo2": 86,
+            "hr": 118,
+            "sbp": 138,
+            "dbp": 78,
+            "etco2": 2.6
+          },
+          "choices": [
+            {
+              "text": "Stop, call for help, give 100% oxygen and ask the airway operator to check the ETT position and cuff",
+              "quality": "good",
+              "feedback": "Pausing the procedure and treating the airway first is correct. The cause is usually a leak or a displaced ETT.",
+              "next": "n2"
+            },
+            {
+              "text": "Keep going so the tube is in and the airway is secure sooner",
+              "quality": "dangerous",
+              "feedback": "Pressing on with an unsecured airway while hypoxic risks cardiac arrest. The tube cannot ventilate until it is in and confirmed.",
+              "next": "end_bad_a"
+            },
+            {
+              "text": "Wait 30 seconds to see whether it settles",
+              "quality": "poor",
+              "feedback": "Hypoxia that is already falling with a large leak rarely settles on its own. Delay costs saturation.",
+              "next": "n1b"
+            }
+          ]
+        },
+        "n1b": {
+          "text": "Thirty seconds later SpO2 is 79% and the heart rate is rising. The leak is unchanged and the capnograph trace is smaller still (EtCO2 2.0 kPa).",
+          "vitals": {
+            "spo2": 79,
+            "hr": 132,
+            "sbp": 150,
+            "dbp": 85,
+            "etco2": 2.0
+          },
+          "choices": [
+            {
+              "text": "Stop, call for help, give 100% oxygen and ask the airway operator to check the ETT position and cuff",
+              "quality": "good",
+              "feedback": "Correct, but you have lost time and saturation.",
+              "next": "n2"
+            },
+            {
+              "text": "Keep going so the tube is in and the airway is secure sooner",
+              "quality": "dangerous",
+              "feedback": "Dangerous at this level of hypoxia.",
+              "next": "end_bad_a"
+            }
+          ]
+        },
+        "n2": {
+          "text": "FiO2 is 100%. The airway operator finds the ETT has slipped up and the cuff is at the cords, causing the leak. The wire and dilator are still in the track.",
+          "vitals": {
+            "spo2": 82,
+            "hr": 125,
+            "sbp": 145,
+            "dbp": 82,
+            "etco2": 2.3
+          },
+          "choices": [
+            {
+              "text": "Pause, keep hold of the wire, and let the airway operator re-establish the seal (reposition the ETT and reinflate the cuff) under direct vision",
+              "quality": "good",
+              "feedback": "Restoring ventilation through the ETT is the priority. Holding the wire preserves the track if it is safe to continue.",
+              "next": "end_good_a"
+            },
+            {
+              "text": "Remove the dilator and wire and abort the procedure while the airway is restored",
+              "quality": "acceptable",
+              "feedback": "A safe choice if control of the airway is not quickly regained. You lose the track and will have to start again.",
+              "next": "end_ok_a"
+            },
+            {
+              "text": "Insert the tracheostomy tube now to secure the airway",
+              "quality": "dangerous",
+              "feedback": "The track has not been fully dilated and the tube has not been confirmed. This risks a failed or false passage while the patient is hypoxic.",
+              "next": "end_bad_a"
+            }
+          ]
+        },
+        "end_good_a": {
+          "end": "success",
+          "text": "The seal is restored. SpO2 climbs back to 96% and ventilation returns. The team agrees to continue once saturations are stable.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 98,
+            "sbp": 128,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "outcome": "Good management. Learning points: treat the airway first; a leak after ETT withdrawal is a common cause of desaturation; keep the wire if it is safe so you do not lose the track."
+        },
+        "end_ok_a": {
+          "end": "success",
+          "text": "The patient is stabilised and ventilated through the ETT. You have lost the track and the procedure will be rescheduled or restarted.",
+          "vitals": {
+            "spo2": 95,
+            "hr": 100,
+            "sbp": 130,
+            "dbp": 74,
+            "etco2": 5.1
+          },
+          "outcome": "Safe, but a more confident response would have preserved the track. Aborting is a legitimate decision when the airway cannot be quickly controlled."
+        },
+        "end_bad_a": {
+          "end": "adverse",
+          "text": "SpO2 falls below 70% with bradycardia. The team has to start resuscitation and re-secure the airway.",
+          "vitals": {
+            "spo2": 66,
+            "hr": 42,
+            "sbp": 80,
+            "dbp": 40,
+            "etco2": 1.6
+          },
+          "outcome": "A serious adverse event. Learning points: never continue a procedure through an unsecured, deteriorating airway; the airway comes before the procedure."
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Bleeding from the stoma",
+      "intro": "You have removed the dilator and the guiding catheter and wire are still in place.",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "Bright red blood is welling from the stoma and running along the guiding catheter. The patient is otherwise stable.",
+          "vitals": {
+            "spo2": 95,
+            "hr": 105,
+            "sbp": 125,
+            "dbp": 70,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "Continue and insert the tube, inflate the cuff to protect the airway, then suction and assess the bleeding",
+              "quality": "good",
+              "feedback": "The tube tamponades the track and the cuff protects the airway from blood. The bleeding can be dealt with once the airway is secure.",
+              "next": "n2"
+            },
+            {
+              "text": "Abandon the procedure and remove the guiding catheter and wire",
+              "quality": "poor",
+              "feedback": "Removing the track makes bleeding harder to control and leaves the airway unprotected from blood in the stoma.",
+              "next": "n2b"
+            },
+            {
+              "text": "Pack the stoma with gauze and wait for it to settle",
+              "quality": "poor",
+              "feedback": "Packing a track that should hold a tube leaves the airway unsecured.",
+              "next": "n2b"
+            }
+          ]
+        },
+        "n2b": {
+          "text": "Bleeding continues and SpO2 starts to fall as blood enters the airway. The capnograph upstroke is becoming sloped: early signs of obstruction.",
+          "vitals": {
+            "spo2": 90,
+            "hr": 115,
+            "sbp": 118,
+            "dbp": 66,
+            "etco2": 4.3,
+            "obst": 0.4
+          },
+          "choices": [
+            {
+              "text": "Insert the tube, inflate the cuff, then suction and assess the bleeding",
+              "quality": "good",
+              "feedback": "Back on track. The cuff protects the airway.",
+              "next": "n2"
+            }
+          ]
+        },
+        "n2": {
+          "text": "The tube is in, the cuff is up and ventilation is confirmed. Suction shows little blood in the airway. There is still oozing around the skin edges.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 96,
+            "sbp": 128,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "choices": [
+            {
+              "text": "Apply manual compression, infiltrate adrenaline-containing local anaesthetic around the stoma and place an adrenaline-soaked compress between flange and skin",
+              "quality": "good",
+              "feedback": "This is the stepwise local approach in the Danish Guideline for minor bleeding.",
+              "next": "end_good_b"
+            },
+            {
+              "text": "Do nothing and move on to documentation",
+              "quality": "poor",
+              "feedback": "Continued bleeding can fill the airway or develop into a haematoma. Local measures should be tried.",
+              "next": "end_bad_b"
+            },
+            {
+              "text": "Call ENT immediately without any local measures",
+              "quality": "acceptable",
+              "feedback": "ENT is appropriate for major bleeding or bleeding that persists. For minor bleeding try local measures first.",
+              "next": "end_ok_b"
+            }
+          ]
+        },
+        "end_good_b": {
+          "end": "success",
+          "text": "After a few minutes of compression the bleeding slows and stops. You plan to watch the stoma closely and escalate if it restarts.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 90,
+            "sbp": 130,
+            "dbp": 74,
+            "etco2": 5.1
+          },
+          "outcome": "Good management. Learning points: secure the airway first; try local measures for minor bleeding; escalate to ENT for major bleeding or any need for transfusion."
+        },
+        "end_ok_b": {
+          "end": "success",
+          "text": "ENT attends and the bleeding is controlled with local measures. The call was reasonable but slightly early.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 92,
+            "sbp": 129,
+            "dbp": 73,
+            "etco2": 5.1
+          },
+          "outcome": "Not wrong, but you can often manage minor bleeding locally. Escalate early for persistent or major bleeding."
+        },
+        "end_bad_b": {
+          "end": "adverse",
+          "text": "Over the next hour bleeding continues, a clot blocks the tube and the patient needs an emergency tube change and return to theatre.",
+          "vitals": {
+            "spo2": 84,
+            "hr": 122,
+            "sbp": 105,
+            "dbp": 55,
+            "etco2": 2.7,
+            "obst": 0.9
+          },
+          "outcome": "Preventable harm. Learning points: do not leave bleeding unaddressed; clot in the airway is a recognised cause of tube blockage."
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "title": "No free air on puncture",
+      "intro": "You have infiltrated the site, made the incision and the ETT has been withdrawn. You advance the needle on the syringe.",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "You have advanced the needle but there are no air bubbles on aspiration. The bronchoscope view shows no needle in the lumen.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 88,
+            "sbp": 124,
+            "dbp": 70,
+            "etco2": 5.1
+          },
+          "choices": [
+            {
+              "text": "Withdraw, recheck landmarks and midline, and re-puncture under bronchoscopic vision",
+              "quality": "good",
+              "feedback": "If you do not see air and you do not see the needle, you are not in the trachea. Withdraw and reassess.",
+              "next": "n2"
+            },
+            {
+              "text": "Pass the guidewire anyway to see where it goes",
+              "quality": "dangerous",
+              "feedback": "A wire passed from an unconfirmed position can create a false track. Confirmation comes before the wire.",
+              "next": "end_bad_c"
+            },
+            {
+              "text": "Advance the needle deeper until air appears",
+              "quality": "dangerous",
+              "feedback": "Dangerous. You expect to see the needle on the bronchoscope. Advancing blind when it is not in view can hit major vessels, the oesophagus or the posterior tracheal wall.",
+              "next": "end_bad_c"
+            }
+          ]
+        },
+        "n2": {
+          "text": "You re-puncture. The needle is seen entering the midline between the rings and air aspirates freely. You pass the wire and it meets resistance after a few centimetres.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 90,
+            "sbp": 126,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "choices": [
+            {
+              "text": "Do not force it. Check the wire and cannula position through the bronchoscope and adjust the angle",
+              "quality": "good",
+              "feedback": "A wire that does not pass freely may be against the wall or in the wrong position. Never force it.",
+              "next": "end_good_c"
+            },
+            {
+              "text": "Push harder to get past the resistance",
+              "quality": "dangerous",
+              "feedback": "Forcing the wire risks posterior wall injury or a false passage.",
+              "next": "end_bad_c"
+            }
+          ]
+        },
+        "end_good_c": {
+          "end": "success",
+          "text": "Adjusting the cannula angle lets the wire advance freely towards the carina on bronchoscopic view. You can continue.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 88,
+            "sbp": 124,
+            "dbp": 70,
+            "etco2": 5.1
+          },
+          "outcome": "Good management. Learning points: confirm entry before the wire; use vision as well as aspiration; never force the wire."
+        },
+        "end_bad_c": {
+          "end": "adverse",
+          "text": "The wire is found outside the trachea. After dilatation the tube sits in a false passage and the patient desaturates rapidly. The ETT is advanced and the procedure aborted.",
+          "vitals": {
+            "spo2": 72,
+            "hr": 130,
+            "sbp": 160,
+            "dbp": 90,
+            "etco2": 1.3
+          },
+          "outcome": "A serious adverse event. Learning points: a false passage is created by acting on an unconfirmed position."
+        }
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Cannot ventilate through the new tube",
+      "intro": "The tracheostomy tube is in. You connect the circuit and inflate the cuff. The ETT is still in the airway above.",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "There is no capnography trace, airway pressures are high, and the chest is barely moving. SpO2 is starting to fall.",
+          "vitals": {
+            "spo2": 91,
+            "hr": 112,
+            "sbp": 135,
+            "dbp": 76,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Stop, disconnect, give 100% oxygen and ventilate via the ETT while the team investigates the tube",
+              "quality": "good",
+              "feedback": "The ETT is still your safe route. Always ventilate by the route you know works while you investigate.",
+              "next": "n2"
+            },
+            {
+              "text": "Keep trying to ventilate through the tracheostomy tube",
+              "quality": "dangerous",
+              "feedback": "No capnography trace means no proof of ventilation. Persisting while hypoxic is dangerous.",
+              "next": "end_bad_d"
+            },
+            {
+              "text": "Remove the ETT now so it is not in the way",
+              "quality": "dangerous",
+              "feedback": "Removing the ETT removes your rescue route when the new tube is unproven.",
+              "next": "end_bad_d"
+            }
+          ]
+        },
+        "n2": {
+          "text": "Ventilation through the ETT works and SpO2 recovers. The bronchoscope through the ETT shows the tracheostomy tube tip is not in the lumen.",
+          "vitals": {
+            "spo2": 94,
+            "hr": 100,
+            "sbp": 130,
+            "dbp": 74,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "Remove the tracheostomy tube, keep ventilating via the ETT, and reassess with senior help before deciding whether to retry",
+              "quality": "good",
+              "feedback": "The tube is in a false passage and cannot be used. Keep the secure airway and reassess.",
+              "next": "end_good_d"
+            },
+            {
+              "text": "Leave the tube in and hope it works once the patient is moved",
+              "quality": "dangerous",
+              "feedback": "A tube outside the trachea will not ventilate and can cause surgical emphysema and arrest.",
+              "next": "end_bad_d"
+            },
+            {
+              "text": "Push the tube in further to find the lumen",
+              "quality": "poor",
+              "feedback": "Forcing a misplaced tube worsens the false passage.",
+              "next": "end_bad_d"
+            }
+          ]
+        },
+        "end_good_d": {
+          "end": "success",
+          "text": "The patient is stable on the ETT. The team debriefs and agrees on the next step with senior input.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 92,
+            "sbp": 128,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "outcome": "Good management. Learning points: the ETT is the safety net until the tube is proven by capnography and vision; do not remove it early."
+        },
+        "end_bad_d": {
+          "end": "adverse",
+          "text": "SpO2 falls steeply, surgical emphysema develops and the patient arrests. The team re-intubates orally under difficult conditions.",
+          "vitals": {
+            "spo2": 58,
+            "hr": 38,
+            "sbp": 70,
+            "dbp": 35,
+            "etco2": 0.0
+          },
+          "outcome": "A serious adverse event. Learning points: no capnography trace means the tube is not proven; always keep the rescue airway until it is."
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "title": "Displaced tube: red flags after a turn",
+      "intro": "ICU, day 3 after percutaneous tracheostomy in a patient with a thick neck. After a turn for pressure care, the nurse reports the patient can now make sounds with the cuff inflated, and air has had to be added to the cuff twice.",
+      "sign": "green",
+      "sign_text": "GREEN bedhead sign: tracheostomy with a potentially patent upper airway. The mouth and nose connect to the lungs. Percutaneous, day 3. Size 8 cuffed, standard length.",
+      "source": "FICM/ICS 2020 sections 5 to 7 and 9; NTSP emergency tracheostomy algorithm (green)",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "SpO2 93%, a ventilator leak alarm, and a shallow capnograph trace (EtCO2 2.8 kPa).",
+          "vitals": {
+            "spo2": 93,
+            "hr": 104,
+            "sbp": 132,
+            "dbp": 76,
+            "etco2": 2.8
+          },
+          "choices": [
+            {
+              "text": "Treat these as red flags for a malpositioned tube: call for airway-competent help, give 100% oxygen, and check whether a suction catheter passes",
+              "quality": "good",
+              "feedback": "Correct. Vocalising with the cuff up, a leak, or repeated top-ups of the cuff can mean the tube is malpositioned (FICM).",
+              "next": "n2"
+            },
+            {
+              "text": "Add air to the cuff until the leak stops",
+              "quality": "poor",
+              "feedback": "Cuff pressure should be as low as possible, ideally under 25 cmH2O (FICM); needing more air is a warning sign, not a fix.",
+              "next": "n1b"
+            },
+            {
+              "text": "Note it and check the cuff pressure at the next shift",
+              "quality": "poor",
+              "feedback": "These are red flags that need review now by someone competent in tracheostomy care (FICM).",
+              "next": "n1b"
+            }
+          ]
+        },
+        "n1b": {
+          "text": "Ten minutes later SpO2 is 86%, and there is crackling surgical emphysema in the neck.",
+          "vitals": {
+            "spo2": 86,
+            "hr": 122,
+            "sbp": 140,
+            "dbp": 82,
+            "etco2": 2.4
+          },
+          "choices": [
+            {
+              "text": "Call for airway-competent help, give 100% oxygen and check whether a suction catheter passes",
+              "quality": "acceptable",
+              "feedback": "Correct, but the delay let the tube displace further.",
+              "next": "n2"
+            },
+            {
+              "text": "Add yet more air to the cuff",
+              "quality": "dangerous",
+              "feedback": "The tube is likely partly out of the trachea; overinflating it worsens tissue damage.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "n2": {
+          "text": "The suction catheter only passes a few centimetres. The capnograph trace is small and irregular. SpO2 88%.",
+          "vitals": {
+            "spo2": 88,
+            "hr": 118,
+            "sbp": 138,
+            "dbp": 80,
+            "etco2": 2.1
+          },
+          "choices": [
+            {
+              "text": "Look through the tube with the endoscope to check where it lies",
+              "quality": "good",
+              "feedback": "An endoscope must be immediately available on the airway trolley (FICM).",
+              "next": "n3"
+            },
+            {
+              "text": "Push the tube back in firmly",
+              "quality": "dangerous",
+              "feedback": "Blindly pushing a displaced tube creates a false passage.",
+              "next": "end_bad"
+            },
+            {
+              "text": "Ventilate with high pressures to overcome the leak",
+              "quality": "poor",
+              "feedback": "This worsens surgical emphysema without treating the cause.",
+              "next": "n3"
+            }
+          ]
+        },
+        "n3": {
+          "text": "The endoscope shows the tip in the pretracheal tissue: no tracheal rings are seen. SpO2 is falling: 82%.",
+          "vitals": {
+            "spo2": 82,
+            "hr": 128,
+            "sbp": 144,
+            "dbp": 84,
+            "etco2": 1.3
+          },
+          "choices": [
+            {
+              "text": "Deflate the cuff, remove the displaced tube, and oxygenate through the upper airway with the stoma covered (bag-mask with adjuncts, or a supraglottic airway)",
+              "quality": "good",
+              "feedback": "Correct. A displaced tube must come out; then oxygenate through the patent upper airway.",
+              "next": "n4"
+            },
+            {
+              "text": "Re-insert the tube over the endoscope through the 3-day-old stoma, done by the first available doctor",
+              "quality": "poor",
+              "feedback": "Within 7 days of PDT it may be safer to manage the upper airway and re-insert electively (FICM), and only experienced staff should attempt it.",
+              "next": "n4"
+            },
+            {
+              "text": "Leave the tube and turn the oxygen up",
+              "quality": "dangerous",
+              "feedback": "A tube outside the trachea does not ventilate the lungs.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "n4": {
+          "text": "With bag-mask ventilation SpO2 rises to 91% and the capnograph trace returns. What is the definitive plan?",
+          "vitals": {
+            "spo2": 91,
+            "hr": 110,
+            "sbp": 132,
+            "dbp": 78,
+            "etco2": 5.1
+          },
+          "choices": [
+            {
+              "text": "Intubate orally with the tube beyond the stoma, then plan an elective re-insertion with the team and equipment present, probably with a longer or adjustable-flange tube",
+              "quality": "good",
+              "feedback": "Correct. A poorly positioned tube usually needs a larger or longer tube (FICM), and obese necks often need a longer proximal length.",
+              "next": "end_good"
+            },
+            {
+              "text": "An experienced operator re-inserts a tracheostomy tube through the stoma over the endoscope, confirmed with capnography",
+              "quality": "acceptable",
+              "feedback": "Possible in expert hands, but the same standard tube may displace again.",
+              "next": "end_ok"
+            },
+            {
+              "text": "Continue bag-mask ventilation until the morning team arrive",
+              "quality": "dangerous",
+              "feedback": "The patient needs a definitive airway now.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "end_good": {
+          "end": "success",
+          "text": "The patient is stable after oral re-intubation.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 94,
+            "sbp": 126,
+            "dbp": 74,
+            "etco2": 5.1
+          },
+          "outcome": "Learning points: vocalising with the cuff up, leaks, repeated cuff top-ups and failure to pass a suction catheter are red flags; check with the endoscope; displacement is the commonest serious problem with a new percutaneous tube (FICM)."
+        },
+        "end_ok": {
+          "end": "success",
+          "text": "A tube is re-inserted through the stoma.",
+          "vitals": {
+            "spo2": 95,
+            "hr": 100,
+            "sbp": 130,
+            "dbp": 76,
+            "etco2": 5.1
+          },
+          "outcome": "Safe here, but consider whether the tube length was the problem."
+        },
+        "end_bad": {
+          "end": "adverse",
+          "text": "The airway is lost and the patient has a hypoxic cardiac arrest.",
+          "vitals": {
+            "spo2": 52,
+            "hr": 36,
+            "sbp": 68,
+            "dbp": 34,
+            "etco2": 0.0
+          },
+          "outcome": "Learning points: act on red flags early, confirm the position with the endoscope, remove a displaced tube and oxygenate through the upper airway."
+        }
+      }
+    },
+    {
+      "id": "f3",
+      "title": "Laryngectomy patient: apnoeic",
+      "intro": "A patient with a total laryngectomy is on ICU after abdominal surgery. A tube sits in the neck stoma under a dressing. Overnight they become distressed and then stop breathing effectively.",
+      "sign": "red",
+      "sign_text": "RED bedhead sign: LARYNGECTOMY. Neck-only breather. There is no connection between the mouth or nose and the lungs. Total laryngectomy. Tracheo-oesophageal speaking valve (TEP) in place.",
+      "source": "FICM/ICS 2020 section 11; NTSP emergency laryngectomy algorithm (red), which FICM refers to",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "SpO2 80%, heart rate 130, no capnograph trace.",
+          "vitals": {
+            "spo2": 80,
+            "hr": 130,
+            "sbp": 150,
+            "dbp": 88,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Call for help, read the bedhead sign, and apply high-flow oxygen to the neck stoma",
+              "quality": "good",
+              "feedback": "Correct. The stoma is this patient's only airway (FICM).",
+              "next": "n2"
+            },
+            {
+              "text": "Apply a face mask with high-flow oxygen and start bag-mask ventilation",
+              "quality": "dangerous",
+              "feedback": "A laryngectomee is a neck-only breather: there is no connection from the mouth or nose to the lungs (FICM).",
+              "next": "n1b"
+            },
+            {
+              "text": "Attempt oral intubation",
+              "quality": "dangerous",
+              "feedback": "There is no route from the mouth to the trachea after a laryngectomy.",
+              "next": "n1b"
+            }
+          ]
+        },
+        "n1b": {
+          "text": "No improvement. SpO2 70%.",
+          "vitals": {
+            "spo2": 70,
+            "hr": 138,
+            "sbp": 154,
+            "dbp": 90,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Call for help, read the bedhead sign, and apply high-flow oxygen to the neck stoma",
+              "quality": "acceptable",
+              "feedback": "Correct, but valuable time was lost through confusion about the airway.",
+              "next": "n2"
+            },
+            {
+              "text": "Bag-mask ventilate harder through the face",
+              "quality": "dangerous",
+              "feedback": "Ventilation through the face cannot reach the lungs.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "n2": {
+          "text": "Oxygen is on the stoma. The stoma cover is removed. The tube in the stoma has an inner cannula. Still no capnograph trace.",
+          "vitals": {
+            "spo2": 72,
+            "hr": 136,
+            "sbp": 150,
+            "dbp": 88,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Remove the inner cannula and pass a suction catheter",
+              "quality": "good",
+              "feedback": "Correct. Check for blockage first.",
+              "next": "n3"
+            },
+            {
+              "text": "Remove the tracheo-oesophageal speaking valve to open the airway",
+              "quality": "poor",
+              "feedback": "The TEP valve is not part of the airway and does not need removing; non-expert removal can cause serious damage (FICM).",
+              "next": "n3"
+            },
+            {
+              "text": "Hand-ventilate hard through the tube",
+              "quality": "poor",
+              "feedback": "Forcing gas through a blocked tube does not help.",
+              "next": "n3"
+            }
+          ]
+        },
+        "n3": {
+          "text": "The suction catheter will not pass. SpO2 66%.",
+          "vitals": {
+            "spo2": 66,
+            "hr": 140,
+            "sbp": 150,
+            "dbp": 86,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Remove the tube from the stoma, then reassess the stoma (look, listen, feel and capnography) with oxygen applied to it",
+              "quality": "good",
+              "feedback": "Correct. Remove a tube that cannot be cleared.",
+              "next": "n4"
+            },
+            {
+              "text": "Cover the stoma and ventilate through the mouth",
+              "quality": "dangerous",
+              "feedback": "This patient cannot be ventilated through the mouth.",
+              "next": "end_bad"
+            },
+            {
+              "text": "Keep trying different suction catheters",
+              "quality": "poor",
+              "feedback": "Time is critical.",
+              "next": "n4"
+            }
+          ]
+        },
+        "n4": {
+          "text": "The tube is out; a plug of dried secretion comes with it. The patient is still not breathing adequately: SpO2 62%, heart rate 50.",
+          "vitals": {
+            "spo2": 62,
+            "hr": 50,
+            "sbp": 96,
+            "dbp": 50,
+            "etco2": 0.0
+          },
+          "choices": [
+            {
+              "text": "Ventilate through the stoma with a paediatric face mask or a supraglottic airway applied to it, and start CPR if there are no signs of life",
+              "quality": "good",
+              "feedback": "Correct. Stoma ventilation can use paediatric face masks or supraglottic airways (FICM).",
+              "next": "n5"
+            },
+            {
+              "text": "Bag-mask ventilate through the face",
+              "quality": "dangerous",
+              "feedback": "This cannot ventilate a laryngectomee.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "n5": {
+          "text": "Stoma ventilation works: SpO2 rising to 90% and a capnograph trace is present. Continued ventilation is needed.",
+          "vitals": {
+            "spo2": 90,
+            "hr": 104,
+            "sbp": 118,
+            "dbp": 66,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "Intubate the stoma with a small cuffed tracheal or tracheostomy tube (for example a 6.0 cuffed tube), confirm with capnography, and do not push it too far in",
+              "quality": "good",
+              "feedback": "Correct. The stoma can be intubated with standard or specialised tubes (FICM).",
+              "next": "end_good"
+            },
+            {
+              "text": "Continue stoma mask ventilation until the head and neck team arrive",
+              "quality": "acceptable",
+              "feedback": "Reasonable if ventilation is easy, but a cuffed tube secures the airway.",
+              "next": "end_ok"
+            },
+            {
+              "text": "Try oral intubation to secure the airway",
+              "quality": "dangerous",
+              "feedback": "There is no route from the mouth to the lungs.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "end_good": {
+          "end": "success",
+          "text": "The stoma is intubated and the patient is stable.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 96,
+            "sbp": 124,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "outcome": "Learning points: read the bedhead sign; laryngectomees breathe through the neck only; oxygen and ventilation go to the stoma; leave the TEP valve alone; ask head and neck staff to check the TEP valve position afterwards (FICM)."
+        },
+        "end_ok": {
+          "end": "success",
+          "text": "Oxygenation is maintained through the stoma.",
+          "vitals": {
+            "spo2": 95,
+            "hr": 100,
+            "sbp": 126,
+            "dbp": 74,
+            "etco2": 5.1
+          },
+          "outcome": "Safe for now; secure the airway with a cuffed tube in the stoma when experienced help arrives."
+        },
+        "end_bad": {
+          "end": "adverse",
+          "text": "Hypoxic cardiac arrest.",
+          "vitals": {
+            "spo2": 45,
+            "hr": 30,
+            "sbp": 60,
+            "dbp": 30,
+            "etco2": 0.0
+          },
+          "outcome": "Learning points: a laryngectomee cannot be oxygenated or intubated through the mouth. Confusion is likely when a tube sits in the stoma under a dressing; the red bedhead sign prevents it (FICM)."
+        }
+      }
+    },
+    {
+      "id": "f4",
+      "title": "Bleeding after tracheostomy",
+      "intro": "ICU, 6 hours after percutaneous tracheostomy in a patient on prophylactic low molecular weight heparin. Fresh blood is oozing around the stoma and appearing in the suction catheter.",
+      "sign": "green",
+      "sign_text": "GREEN bedhead sign: tracheostomy with a potentially patent upper airway. The mouth and nose connect to the lungs. Percutaneous, day 0. Size 8 cuffed with subglottic suction.",
+      "source": "FICM/ICS 2020 sections 5 and 9 (bleeding, tube tamponade, plan for bleeding, surgical help). Specific measures are general practice: check against local protocol",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "SpO2 95%, heart rate 108, BP 118/66. Steady ooze around the tube; blood-stained suction. The capnogram upstroke has started to slope: blood and clot are narrowing the tube.",
+          "vitals": {
+            "spo2": 95,
+            "hr": 108,
+            "sbp": 118,
+            "dbp": 66,
+            "etco2": 4.9,
+            "obst": 0.3
+          },
+          "choices": [
+            {
+              "text": "Call for senior and head and neck surgical help early, keep the cuff inflated, suction the airway, and check the clotting and when the last anticoagulant dose was given",
+              "quality": "good",
+              "feedback": "Correct. Significant bleeding after PDT should be anticipated and planned for, with surgical colleagues involved (FICM).",
+              "next": "n2"
+            },
+            {
+              "text": "Remove the tracheostomy tube to see where the bleeding is coming from",
+              "quality": "dangerous",
+              "feedback": "The tube tamponades the track and the inflated cuff keeps blood out of the lungs (FICM notes the tamponade effect). Removing it risks losing the airway and worsening bleeding.",
+              "next": "end_bad"
+            },
+            {
+              "text": "Apply a dressing around the stoma and review in an hour",
+              "quality": "poor",
+              "feedback": "Local measures help, but escalation and a review of clotting are needed now.",
+              "next": "n1b"
+            }
+          ]
+        },
+        "n1b": {
+          "text": "An hour later the bleeding is heavier, clots are coming up the suction catheter and airway pressures are rising. The capnogram is now an obstructed shark-fin shape with no plateau. SpO2 90%.",
+          "vitals": {
+            "spo2": 90,
+            "hr": 120,
+            "sbp": 108,
+            "dbp": 60,
+            "etco2": 4.3,
+            "obst": 0.75
+          },
+          "choices": [
+            {
+              "text": "Call for senior and surgical help, keep the cuff inflated, suction, and check clotting and anticoagulation",
+              "quality": "acceptable",
+              "feedback": "Correct, but later than ideal.",
+              "next": "n2"
+            }
+          ]
+        },
+        "n2": {
+          "text": "The surgeons are on their way. Bleeding continues round the tube; the cuff is inflated; suction returns some blood from below the cuff. Airway pressures are rising and the capnogram still shows an obstructed shark-fin shape; SpO2 91%.",
+          "vitals": {
+            "spo2": 91,
+            "hr": 118,
+            "sbp": 110,
+            "dbp": 62,
+            "etco2": 4.4,
+            "obst": 0.65
+          },
+          "choices": [
+            {
+              "text": "Look through the tube with the endoscope to clear and assess clot, keep the cuff inflated, pack or press around the stoma, withhold the anticoagulant and correct clotting",
+              "quality": "good",
+              "feedback": "Correct. Keep the airway clear and protected while the bleeding is controlled.",
+              "next": "n3"
+            },
+            {
+              "text": "Deflate the cuff so the blood can drain upwards",
+              "quality": "dangerous",
+              "feedback": "Deflating the cuff lets blood run into the lungs.",
+              "next": "end_bad"
+            },
+            {
+              "text": "Increase PEEP and wait for the surgeons",
+              "quality": "poor",
+              "feedback": "Clot in the airway needs clearing now.",
+              "next": "n3"
+            }
+          ]
+        },
+        "n3": {
+          "text": "Clot is cleared through the endoscope; the bleeding settles with packing. The surgeons will take the patient to theatre if it recurs. SpO2 96%.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 100,
+            "sbp": 120,
+            "dbp": 68,
+            "etco2": 5.1,
+            "obst": 0.1
+          },
+          "choices": [
+            {
+              "text": "Document, update the bedhead sign and handover, and agree with the surgeons when anticoagulation can restart",
+              "quality": "good",
+              "feedback": "Correct: clear communication of the plan.",
+              "next": "end_good"
+            },
+            {
+              "text": "Restart the heparin at the usual time without discussion",
+              "quality": "poor",
+              "feedback": "Restarting needs an agreed plan with the surgical team.",
+              "next": "end_ok"
+            }
+          ]
+        },
+        "end_good": {
+          "end": "success",
+          "text": "Bleeding controlled; the airway is protected.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 92,
+            "sbp": 124,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "outcome": "Learning points: keep the tube in and the cuff up; suction and clear clot with the endoscope; call surgical help early; review anticoagulation."
+        },
+        "end_ok": {
+          "end": "success",
+          "text": "Bleeding controlled, but the anticoagulation plan is unsafe.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 96,
+            "sbp": 122,
+            "dbp": 70,
+            "etco2": 5.1
+          },
+          "outcome": "Agree restarting anticoagulation with the surgical team."
+        },
+        "end_bad": {
+          "end": "adverse",
+          "text": "Blood enters the lungs and the airway is lost.",
+          "vitals": {
+            "spo2": 60,
+            "hr": 140,
+            "sbp": 80,
+            "dbp": 40,
+            "etco2": 1.3,
+            "obst": 1.0
+          },
+          "outcome": "Learning points: the tube and inflated cuff protect the lungs and tamponade the track; do not remove the tube or deflate the cuff in a bleeding patient without expert help."
+        }
+      }
+    },
+    {
+      "id": "f5",
+      "title": "Planning an early tube change",
+      "intro": "Day 4 after percutaneous tracheostomy in an obese patient. The tube is patent and ventilation is adequate, but it is too short for the neck: there is a persistent cuff leak. The team want to upsize it to an extended-length tube.",
+      "sign": "green",
+      "sign_text": "GREEN bedhead sign: tracheostomy with a potentially patent upper airway. The mouth and nose connect to the lungs. Percutaneous, day 4. Size 8 cuffed, standard length.",
+      "source": "FICM/ICS 2020 sections 5, 6 and 7 (changing tubes electively)",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "SpO2 94%, stable. How do you approach the change?",
+          "vitals": {
+            "spo2": 94,
+            "hr": 96,
+            "sbp": 128,
+            "dbp": 74,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "An experienced operator exchanges the tube over a bougie or airway-exchange catheter, with the upper airway prepared for oral re-intubation (videolaryngoscope, ETT, drugs and an airway-trained team ready), and capnography and an endoscope available",
+              "quality": "good",
+              "feedback": "Correct. The tube is patent and working, so a planned exchange over a guide is appropriate, as long as you are ready to manage the upper airway if the stoma is lost (FICM).",
+              "next": "n2"
+            },
+            {
+              "text": "Because it is within 7 days of PDT, re-intubate orally first, then electively re-insert a longer tube with the team and equipment present",
+              "quality": "acceptable",
+              "feedback": "A reasonable option within 7 days of PDT (FICM), especially if the change is expected to be difficult. With a patent, working tube it adds an intubation the patient may not need.",
+              "next": "n2"
+            },
+            {
+              "text": "Ask the bedside nurse to change it now for the same size tube",
+              "quality": "dangerous",
+              "feedback": "Tube changes need trained, competent staff and a plan; the same tube is likely to be too short again.",
+              "next": "end_bad"
+            }
+          ]
+        },
+        "n2": {
+          "text": "Before the existing tube comes out, what must the plan cover?",
+          "vitals": {
+            "spo2": 95,
+            "hr": 94,
+            "sbp": 126,
+            "dbp": 72,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "Pre-oxygenation; ventilation; what to do if the new tube cannot be inserted, including who to call and how, extra equipment and extra drugs; capnography and endoscopy ready to confirm placement",
+              "quality": "good",
+              "feedback": "This is the plan FICM requires before removing the existing tube.",
+              "next": "n3"
+            },
+            {
+              "text": "A spare tube of the same size ready",
+              "quality": "poor",
+              "feedback": "A spare tube is not a plan for failure.",
+              "next": "n3"
+            },
+            {
+              "text": "Decide what to do if it fails once you see how it goes",
+              "quality": "poor",
+              "feedback": "The failure plan must be agreed before the tube comes out (FICM).",
+              "next": "n3"
+            }
+          ]
+        },
+        "n3": {
+          "text": "An extended-length tube is now in place. What do you do next?",
+          "vitals": {
+            "spo2": 97,
+            "hr": 90,
+            "sbp": 124,
+            "dbp": 72,
+            "etco2": 5.1
+          },
+          "choices": [
+            {
+              "text": "Confirm with capnography and the endoscope, document how easy the change was and advice for next time in the record or tracheostomy passport, and update the bedhead sign",
+              "quality": "good",
+              "feedback": "Correct (FICM).",
+              "next": "end_good"
+            },
+            {
+              "text": "Confirm by watching the chest move and move on",
+              "quality": "poor",
+              "feedback": "Chest movement does not confirm tracheal placement. Use capnography and endoscopy.",
+              "next": "end_ok"
+            }
+          ]
+        },
+        "end_good": {
+          "end": "success",
+          "text": "A well-positioned, longer tube is in place.",
+          "vitals": {
+            "spo2": 98,
+            "hr": 88,
+            "sbp": 122,
+            "dbp": 70,
+            "etco2": 5.1
+          },
+          "outcome": "Learning points: a patent, working tube can be exchanged over a bougie or airway-exchange catheter by an experienced operator, with the upper airway prepared for re-intubation; within 7 days of PDT, consider re-intubating first if the change is likely to be difficult; plan for failure before removing the tube; confirm with capnography and endoscopy; record how easy it was."
+        },
+        "end_ok": {
+          "end": "success",
+          "text": "The tube is in, but its position has not been properly confirmed.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 92,
+            "sbp": 124,
+            "dbp": 72,
+            "etco2": 4.9
+          },
+          "outcome": "Always confirm a new tube with capnography and endoscopy."
+        },
+        "end_bad": {
+          "end": "adverse",
+          "text": "The stoma is lost during an unplanned change.",
+          "vitals": {
+            "spo2": 60,
+            "hr": 132,
+            "sbp": 90,
+            "dbp": 50,
+            "etco2": 0.0
+          },
+          "outcome": "Learning points: early changes after PDT are high risk and need planning, competent staff and a rescue plan."
+        }
+      }
+    },
+    {
+      "id": "f6",
+      "title": "Decannulation decision",
+      "intro": "Day 20 with a size 7 cuffed tracheostomy. Ventilator-free for 30 hours and tolerating cuff deflation for 24 hours, speaking with a one-way valve. The team ask whether to decannulate.",
+      "sign": "green",
+      "sign_text": "GREEN bedhead sign: tracheostomy with a potentially patent upper airway. The mouth and nose connect to the lungs. Percutaneous, day 20. Size 7 cuffed.",
+      "source": "FICM/ICS 2020 section 10 (decannulation and discharge from ICU)",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "The patient is comfortable on humidified oxygen.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 84,
+            "sbp": 126,
+            "dbp": 72,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "Confirm multidisciplinary agreement that the reason for the tracheostomy has resolved and the upper airway is patent (endoscopy if there is any doubt), and treat decannulation as a trial with the same provisions as a trial of extubation",
+              "quality": "good",
+              "feedback": "Correct (FICM).",
+              "next": "n2"
+            },
+            {
+              "text": "Decannulate now: the patient is speaking, so the airway must be fine",
+              "quality": "acceptable",
+              "feedback": "Speaking with the cuff down suggests a patent upper airway, but decannulation needs MDT agreement and a plan for failure.",
+              "next": "n2"
+            },
+            {
+              "text": "Keep the tube until ICU discharge, just in case",
+              "quality": "poor",
+              "feedback": "Tracheostomies should be removed as soon as they are no longer needed (FICM).",
+              "next": "n2"
+            }
+          ]
+        },
+        "n2": {
+          "text": "The tube is removed. The patient will move to a ward in 2 days. What is needed?",
+          "vitals": {
+            "spo2": 96,
+            "hr": 86,
+            "sbp": 128,
+            "dbp": 74,
+            "etco2": 4.8
+          },
+          "choices": [
+            {
+              "text": "The same team stays the point of contact for at least 48 hours, outreach follows up cough, swallow and breathing, the GP is told, and ICU follow-up looks for late problems such as stenosis",
+              "quality": "good",
+              "feedback": "Correct (FICM).",
+              "next": "end_good"
+            },
+            {
+              "text": "Discharge with no special follow-up; any later breathlessness will be respiratory",
+              "quality": "poor",
+              "feedback": "Late complications such as stenosis or tracheomalacia are often missed because breathlessness is blamed on the lungs (FICM).",
+              "next": "end_ok"
+            }
+          ]
+        },
+        "end_good": {
+          "end": "success",
+          "text": "Safe decannulation with follow-up in place.",
+          "vitals": {
+            "spo2": 97,
+            "hr": 82,
+            "sbp": 124,
+            "dbp": 72,
+            "etco2": 4.8
+          },
+          "outcome": "Learning points: remove the tube when it is no longer needed, with MDT agreement, as a trial with a rescue plan, and follow up for late airway complications."
+        },
+        "end_ok": {
+          "end": "success",
+          "text": "Decannulated, but follow-up is inadequate.",
+          "vitals": {
+            "spo2": 96,
+            "hr": 84,
+            "sbp": 126,
+            "dbp": 72,
+            "etco2": 4.8
+          },
+          "outcome": "Arrange follow-up and tell the GP; late airway problems are easily missed."
+        }
+      }
+    }
+  ]
+}
