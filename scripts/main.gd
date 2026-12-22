@@ -76,6 +76,7 @@ func _technique_row() -> Control:
 	for t in tech_data["techniques"]:
 		var b := Button.new()
 		b.text = str(t["name"])
+		UI.style_button(b)
 		b.toggle_mode = true
 		b.button_group = group
 		b.add_theme_font_size_override("font_size", 18)

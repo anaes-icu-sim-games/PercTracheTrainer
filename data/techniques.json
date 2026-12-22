@@ -15,7 +15,7 @@
       },
       "sim": {
         "dilate_title": "7c. Dilatation",
-        "dilate_intro": "The short 14 Fr dilator has opened the track. The guiding catheter is on the wire with its safety stop at the skin, and the experc dilator has been wetted up to its MAXIMUM INSERTION mark.\n\nAdvance it (W / S or the slider) and steer the handle (A / D or the slider). As it goes in, lower the handle towards the head so the tip follows the trachea down instead of pushing into the posterior wall. Work it gently until the 38 Fr mark is seen in the lumen. Do not pass the 41 Fr mark or the MAXIMUM INSERTION mark. Avoid excessive rotation.",
+        "dilate_intro": "The short 14 Fr dilator has opened the track. The guiding catheter is on the wire with its safety stop at the skin, and the experc dilator has been wetted up to its MAXIMUM INSERTION mark.\n\nAdvance it (the blue boxes below, or W / S) and steer the handle (A / D). As it goes in, lower the handle towards the head so the tip follows the trachea down instead of pushing into the posterior wall. Work it gently until the 38 Fr mark is seen in the lumen. Do not pass the 41 Fr mark or the MAXIMUM INSERTION mark. Avoid excessive rotation.",
         "target_text": "38 Fr mark in the lumen",
         "over_text": "Past the 41 Fr orientation mark towards the MAXIMUM INSERTION mark: the stoma reached %d Fr. The TRACOE instructions says never go beyond the MAXIMUM INSERTION mark, especially in small patients.",
         "remove_label": "Remove the experc dilator only, leaving the guiding catheter and wire",

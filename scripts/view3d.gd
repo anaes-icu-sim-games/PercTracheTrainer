@@ -1419,7 +1419,7 @@ func _rebuild() -> void:
 	over_panel.visible = vl
 	pulse_nodes = []
 	if mode == "vl":
-		hint.text = "Video laryngoscope view. W / S or the slider: advance or withdraw the ETT"
+		hint.text = "Video laryngoscope view. Move the ETT with the blue box on the right (or W / S)"
 	elif mode == "neck":
 		hint.text = "Left-click: palpate / mark   Right-drag: rotate   Wheel: zoom   Middle-drag: pan"
 	else:

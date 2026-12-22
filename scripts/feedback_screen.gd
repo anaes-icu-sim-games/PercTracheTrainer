@@ -53,6 +53,7 @@ func _choice_row(key: String, labels: Array, values: Array, wrap: bool, default_
 	for i in range(labels.size()):
 		var b := Button.new()
 		b.text = str(labels[i])
+		UI.style_button(b)
 		b.toggle_mode = true
 		b.button_group = group
 		b.add_theme_font_size_override("font_size", 16)

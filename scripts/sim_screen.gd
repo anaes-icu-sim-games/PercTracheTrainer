@@ -262,14 +262,19 @@ func _build_layout() -> void:
 	task_panel.add_child(tv)
 	task_panel.visible = false
 	side.add_child(task_panel)
-	var ip := UI.panel()
-	instruction = UI.label("", 17, UI.MUTED)
-	ip.add_child(instruction)
-	side.add_child(ip)
+	# The controls for the task sit straight under it, so the learner sees what to press
+	# without scrolling; the longer explanation comes after them.
 	controls = UI.vbox(8)
 	side.add_child(controls)
 	status = UI.label("", 16, UI.MUTED)
 	side.add_child(status)
+	var ip := UI.panel()
+	var iv := UI.vbox(4)
+	ip.add_child(iv)
+	iv.add_child(UI.label("ABOUT THIS STEP", 14, UI.MUTED, false))
+	instruction = UI.label("", 17, UI.MUTED)
+	iv.add_child(instruction)
+	side.add_child(ip)
 	# The log is recorded throughout but only shown in the debrief, so the side panel during the
 	# procedure shows just what to do next and anything that stops you going on (in the status line).
 	log_title = UI.label("Log", 18, UI.ACCENT, false)
@@ -338,10 +343,46 @@ func _set_status(t: String, col: Color = Color(0.65, 0.70, 0.75)) -> void:
 	status.add_theme_color_override("font_color", col)
 
 func _add_button(text: String, cb: Callable) -> Button:
-	var b := UI.wrapped_button(text, 17)
+	## Every simulator action uses the same filled blue button.
+	var b := UI.action_button(text, 17)
 	b.pressed.connect(cb)
 	controls.add_child(b)
 	return b
+
+func _control_box(title: String, value_label: Label, sl: HSlider, minus_text: String, plus_text: String, step: float, keys: String) -> void:
+	## A movement control that looks like one: a heading, the current value,
+	## a large slider, two step buttons and the matching keys.
+	var p := UI.panel(Color(0.11, 0.19, 0.29))
+	var sb := p.get_theme_stylebox("panel") as StyleBoxFlat
+	sb.border_color = UI.ACTION_EDGE
+	sb.set_border_width_all(2)
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	var v := UI.vbox(4)
+	p.add_child(v)
+	v.add_child(UI.label(title.to_upper(), 14, UI.ACTION_EDGE))
+	value_label.add_theme_font_size_override("font_size", 16)
+	v.add_child(value_label)
+	UI.style_slider(sl)
+	v.add_child(sl)
+	var row := UI.hbox(8)
+	var minus := UI.action_button(minus_text, 15)
+	minus.custom_minimum_size = Vector2(0, 42)
+	minus.pressed.connect(func(): _step_slider(sl, -step))
+	row.add_child(minus)
+	var plus := UI.action_button(plus_text, 15)
+	plus.custom_minimum_size = Vector2(0, 42)
+	plus.pressed.connect(func(): _step_slider(sl, step))
+	row.add_child(plus)
+	v.add_child(row)
+	v.add_child(UI.label("Drag the slider or press a button. " + keys, 13, UI.MUTED))
+	controls.add_child(p)
+
+func _step_slider(sl: HSlider, step: float) -> void:
+	if not sl.editable:
+		_set_status("Withdraw the needle to the skin before changing its angle.", UI.WARN)
+		return
+	sl.value += step
 
 func _sev_color(sev: String) -> Color:
 	match sev:
@@ -735,7 +776,7 @@ func _ett_assess() -> Dictionary:
 func _go_prep() -> void:
 	stage = "prep"
 	_show_view("vl")
-	_set_stage("4b. Airway: withdraw the ETT", "You are the airway operator, looking through the video laryngoscope. Deflate the ETT cuff (the coloured box below, or press C). Then withdraw the endotracheal tube (ETT) so the needle will not hit it, keeping the cuff in the trachea with its upper edge just at or below the cords; watch the clear cuff relative to the white cords. When you are happy with the position, reinflate the cuff.\n\nW / S or the slider: advance or withdraw the ETT. C: deflate or reinflate the cuff.")
+	_set_stage("4b. Airway: withdraw the ETT", "You are the airway operator, looking through the video laryngoscope. Deflate the ETT cuff (the coloured box below, or press C). Then withdraw the endotracheal tube (ETT) so the needle will not hit it, keeping the cuff in the trachea with its upper edge just at or below the cords; watch the clear cuff relative to the white cords. When you are happy with the position, reinflate the cuff.\n\nUse the blue MOVE THE ETT box to advance or withdraw the tube. Keys: W / S move the ETT, C deflates or reinflates the cuff.")
 	# Cuff control: large and colour-coded so it is not missed
 	ett_cuff_panel = UI.panel(UI.GOOD)
 	var cv := UI.vbox(8)
@@ -749,7 +790,6 @@ func _go_prep() -> void:
 	cv.add_child(ett_cuff_btn)
 	controls.add_child(ett_cuff_panel)
 	ett_label = UI.label("", 16)
-	controls.add_child(ett_label)
 	ett_slider = HSlider.new()
 	ett_slider.min_value = float(params["ett_tip_min"])
 	ett_slider.max_value = float(params["ett_tip_max"])
@@ -757,7 +797,7 @@ func _go_prep() -> void:
 	ett_slider.value = ett_tip
 	ett_slider.custom_minimum_size = Vector2(0, 28)
 	ett_slider.value_changed.connect(_on_ett)
-	controls.add_child(ett_slider)
+	_control_box("Move the ETT", ett_label, ett_slider, "Withdraw 0.5 cm", "Advance 0.5 cm", 5.0, "Keys: W advance, S withdraw.")
 	ett_info = UI.label("", 16, UI.MUTED)
 	controls.add_child(ett_info)
 	cont_btn = _add_button("ETT position agreed: continue to the skin incision", _leave_prep)
@@ -824,14 +864,13 @@ func _leave_prep() -> void:
 func _go_needle() -> void:
 	stage = "needle"
 	_show_view("sag")
-	_set_stage("5. Needle puncture", "Set the needle angles with the needle at the skin, then advance it. Head-to-feet angle: 0 deg is perpendicular to the skin; a positive angle means the needle tip points towards the feet (caudally). Side angle: keep it at 0 to stay in the midline. Aspirate for air and watch the needle enter the lumen on the bronchoscope.\n\nKeys: W / S advance and withdraw; A / D tilt towards the head or feet; Q / E tilt to the patient's right or left (angles only change with the needle at the skin).")
+	_set_stage("5. Needle puncture", "Set the needle angles with the needle at the skin, then advance it. Head-to-feet angle: 0 deg is perpendicular to the skin; a positive angle means the needle tip points towards the feet (caudally). Side angle: keep it at 0 to stay in the midline. Aspirate for air and watch the needle enter the lumen on the bronchoscope.\n\nUse the three blue boxes below in order: 1 set the head-to-feet tilt, 2 keep the side angle at 0, 3 advance the needle. Angles can only be changed with the needle at the skin. Keys: A / D tilt, Q / E side angle, W / S advance and withdraw.")
 	depth = 0.0
 	max_depth_attempt = 0.0
 	aspirated = false
 	tr = model.trace(site.y, site.x, angle, 0.0, ett_tip, dissected, lat)
 
 	angle_label = UI.label("", 16)
-	controls.add_child(angle_label)
 	angle_slider = HSlider.new()
 	angle_slider.min_value = float(params["angle_min"])
 	angle_slider.max_value = float(params["angle_max"])
@@ -839,10 +878,9 @@ func _go_needle() -> void:
 	angle_slider.value = angle
 	angle_slider.custom_minimum_size = Vector2(0, 28)
 	angle_slider.value_changed.connect(_on_angle)
-	controls.add_child(angle_slider)
+	_control_box("1. Tilt the needle (with the needle at the skin)", angle_label, angle_slider, "Tip towards the head", "Tip towards the feet", 5.0, "Keys: A / D.")
 
 	lat_label = UI.label("", 16)
-	controls.add_child(lat_label)
 	lat_slider = HSlider.new()
 	lat_slider.min_value = -float(params.get("lateral_max", 30))
 	lat_slider.max_value = float(params.get("lateral_max", 30))
@@ -850,10 +888,9 @@ func _go_needle() -> void:
 	lat_slider.value = lat
 	lat_slider.custom_minimum_size = Vector2(0, 28)
 	lat_slider.value_changed.connect(_on_lat)
-	controls.add_child(lat_slider)
+	_control_box("2. Side angle: keep it at 0 (midline)", lat_label, lat_slider, "Tilt to patient's right", "Tilt to patient's left", 2.0, "Keys: Q / E.")
 
 	depth_label = UI.label("", 16)
-	controls.add_child(depth_label)
 	depth_slider = HSlider.new()
 	depth_slider.min_value = 0.0
 	depth_slider.max_value = float(params["needle_max"])
@@ -861,7 +898,7 @@ func _go_needle() -> void:
 	depth_slider.value = 0.0
 	depth_slider.custom_minimum_size = Vector2(0, 28)
 	depth_slider.value_changed.connect(_on_depth)
-	controls.add_child(depth_slider)
+	_control_box("3. Advance the needle", depth_label, depth_slider, "Withdraw 2 mm", "Advance 2 mm", 2.0, "Keys: W advance, S withdraw.")
 
 	_add_button("Aspirate", _on_aspirate)
 	_add_button("Withdraw the needle to the skin", _on_withdraw)
@@ -1063,9 +1100,8 @@ func _go_wire() -> void:
 	stage = "wire"
 	_show_view("sag")
 	wire_len = 0.0
-	_set_stage("6. Guidewire", "The sheath is in the airway. Its hub has been lowered towards the head so the tip points down the trachea towards the carina.\n\nAdvance the J-tipped guidewire gently through the sheath (W / S or the slider), watching it on the bronchoscope. Aim for about 10 cm of wire in the airway. Never force it. Then remove the sheath while holding the wire.")
+	_set_stage("6. Guidewire", "The sheath is in the airway. Its hub has been lowered towards the head so the tip points down the trachea towards the carina.\n\nAdvance the J-tipped guidewire gently through the sheath (the blue boxes below, or W / S), watching it on the bronchoscope. Aim for about 10 cm of wire in the airway. Never force it. Then remove the sheath while holding the wire.")
 	wire_label = UI.label("", 16)
-	controls.add_child(wire_label)
 	wire_slider = HSlider.new()
 	wire_slider.min_value = 0.0
 	wire_slider.max_value = _gw("slider_max")
@@ -1073,7 +1109,7 @@ func _go_wire() -> void:
 	wire_slider.value = 0.0
 	wire_slider.custom_minimum_size = Vector2(0, 28)
 	wire_slider.value_changed.connect(_on_wire)
-	controls.add_child(wire_slider)
+	_control_box("Advance the guidewire", wire_label, wire_slider, "Withdraw 5 mm", "Advance 5 mm", 5.0, "Keys: W advance, S withdraw.")
 	wire_info = UI.label("", 16, UI.MUTED)
 	controls.add_child(wire_info)
 	_add_button("Wire in place: remove the sheath, keeping hold of the wire", _wire_done)
@@ -1247,9 +1283,8 @@ func _go_dilate(incision_checked: bool = false) -> void:
 	if _is_twist():
 		_set_stage(str(tsim.get("dilate_title", "7. Dilatation")), str(tsim.get("dilate_intro", "")))
 	else:
-		_set_stage("7. Dilatation", "The 14 Fr dilator has opened the track. The Blue Rhino dilator is loaded on its guiding catheter and the wire. Its black mark is the stoma size for a %s (%d Fr).\n\nAdvance it (W / S or the slider) and steer the handle (A / D or the slider). The dilator is curved: as it goes in, lower the handle towards the head so the tip follows the trachea down towards the carina instead of pushing into the posterior wall. Dilate once to the mark, then withdraw. Do not over-dilate." % [tube_txt, int(_dil_target())])
+		_set_stage("7. Dilatation", "The 14 Fr dilator has opened the track. The Blue Rhino dilator is loaded on its guiding catheter and the wire. Its black mark is the stoma size for a %s (%d Fr).\n\nAdvance it (the blue boxes below, or W / S) and steer the handle (A / D). The dilator is curved: as it goes in, lower the handle towards the head so the tip follows the trachea down towards the carina instead of pushing into the posterior wall. Dilate once to the mark, then withdraw. Do not over-dilate." % [tube_txt, int(_dil_target())])
 	dil_label = UI.label("", 16)
-	controls.add_child(dil_label)
 	dil_slider = HSlider.new()
 	dil_slider.min_value = 0.0
 	dil_slider.max_value = model.dilator_length() - 25.0
@@ -1257,9 +1292,8 @@ func _go_dilate(incision_checked: bool = false) -> void:
 	dil_slider.value = 0.0
 	dil_slider.custom_minimum_size = Vector2(0, 28)
 	dil_slider.value_changed.connect(_on_dil)
-	controls.add_child(dil_slider)
+	_control_box("1. Advance the dilator", dil_label, dil_slider, "Withdraw 2 mm", "Advance 2 mm", 2.0, "Keys: W advance, S withdraw.")
 	dil_angle_label = UI.label("", 16)
-	controls.add_child(dil_angle_label)
 	dil_angle_slider = HSlider.new()
 	dil_angle_slider.min_value = model.dil("handle_min")
 	dil_angle_slider.max_value = model.dil("handle_max")
@@ -1267,7 +1301,7 @@ func _go_dilate(incision_checked: bool = false) -> void:
 	dil_angle_slider.value = dil_angle
 	dil_angle_slider.custom_minimum_size = Vector2(0, 28)
 	dil_angle_slider.value_changed.connect(_on_dil_angle)
-	controls.add_child(dil_angle_slider)
+	_control_box("2. Steer the handle", dil_angle_label, dil_angle_slider, "Handle towards the feet", "Handle towards the head", 4.0, "Keys: A feet, D head.")
 	dil_info = UI.label("", 16, UI.MUTED)
 	controls.add_child(dil_info)
 	_add_button(str(tsim.get("remove_label", "Remove the dilator, leaving the wire and guiding catheter")), _finish_dilate)
