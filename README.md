@@ -1,11 +1,11 @@
-# PDT Trainer, version 1.0 (TRACOE experc Set twist, with Blue Rhino as an option)
+# PDT Trainer, version 1.1 (TRACOE experc Set twist, with Blue Rhino as an option)
 
-**Version history:** v0.4 (20 Dec 2026) added a technique choice on the menu (TRACOE experc Set twist is the default; Blue Rhino kept), anonymous feedback with a random code, and a Web export. See `../FEEDBACK_AND_WEB.md` and Part E of `CLINICAL_REVIEW_SHEET.md`. Built and run in Godot 4.7.
+**Version history:** v1.1 (December 2026) added a mobile layout (chosen automatically, with a switch on the menu), a second patient in the simulator, and two feedback questions comparing mobile with desktop. v1.0 (21 Dec 2026) was the first public release. v0.4 (20 Dec 2026) added a technique choice on the menu (TRACOE experc Set twist is the default; Blue Rhino kept), anonymous feedback with a random code, and a Web export. See `../FEEDBACK_AND_WEB.md` and Part E of `CLINICAL_REVIEW_SHEET.md`. Built and run in Godot 4.7.
 
-A PC game for people who have never performed a percutaneous tracheostomy.
+A game for computers, tablets and phones, for people who have never performed a percutaneous tracheostomy.
 Modes: **Procedure simulator** (spatial: palpate landmarks, mark the site, angle and advance the needle, wire, dilator, tube), **Learn** (32 steps with rationale), **Sequence practice** ("what do you do next?"), **Emergency drills** (9 branching scenarios with a simulated monitor: 4 during insertion, and 5 tracheostomy and laryngectomy emergencies from the FICM/ICS 2020 guidance and the NTSP algorithms).
 
-> Version 1.0 (initial version). Clinical content reviewed in December 2026 (`CLINICAL_REVIEW_SHEET.md`). For education only: see the Disclaimer below.
+> Version 1.1. Clinical content reviewed in December 2026 (`CLINICAL_REVIEW_SHEET.md`). For education only: see the Disclaimer below.
 
 ## Run it
 1. Install Godot 4.3 or later (standard build, no .NET needed) from godotengine.org.
@@ -43,7 +43,7 @@ The simulator opens in 3D by default (toggle **3D view** in the top bar to retur
 
 ## Disclaimer
 
-**Initial version.** This is version 1.0, the initial version of the trainer. Content will be updated as guidance changes and as feedback is received.
+**Version 1.1.** It adds a mobile layout and a second patient. Content will be updated as guidance changes and as feedback is received.
 
 **For education only.** This trainer is for education only. It does not replace local policies, protocols, standard operating procedures or manufacturer instructions. You must follow all local guidance.
 

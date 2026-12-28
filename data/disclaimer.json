@@ -1,9 +1,9 @@
 {
-  "short": "This is the initial version. For education only. You must follow all local guidance, and you should not undertake any task you are not competent to do or are not supervised to do. Built on UK and international guidance and manufacturers' instructions. Free to use for education, not for commercial use. Please acknowledge the original author, Matthew Palethorpe, in any future work.",
+  "short": "For education only. You must follow all local guidance, and you should not undertake any task you are not competent to do or are not supervised to do. Built on UK and international guidance and manufacturers' instructions. Free to use for education, not for commercial use. Please acknowledge the original author, Matthew Palethorpe, in any future work.",
   "sections": [
     {
-      "heading": "Initial version",
-      "text": "This is version 1.0, the initial version of the trainer. Content will be updated as guidance changes and as feedback is received."
+      "heading": "Version 1.1",
+      "text": "This is version 1.1 of the trainer. It adds a mobile layout and a second patient. Content will be updated as guidance changes and as feedback is received."
     },
     {
       "heading": "For education only",

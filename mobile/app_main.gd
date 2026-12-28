@@ -16,12 +16,10 @@ const PHONE_SIDE := 600.0   # a touchscreen whose shorter side is under this is 
 # Screens smaller than this shrink the phone layout slightly rather than cut it off.
 const MIN_PORTRAIT := Vector2(360, 570)
 const MIN_LANDSCAPE := Vector2(640, 342)
-const STRIP_H := 24.0
 
 var phone := false
 var choice := "auto"        # "auto", "phone" or "desktop", from the switch on the menu
 var on_menu := false
-var strip: PanelContainer
 
 func _ready() -> void:
 	var f := FileAccess.open(LAYOUT_FILE, FileAccess.READ)
@@ -88,23 +86,6 @@ func _on_node_added(n: Node) -> void:
 func _show(screen: Control) -> void:
 	on_menu = false
 	super(screen)
-	if strip != null:
-		strip.queue_free()
-		strip = null
-	if not phone:
-		return
-	screen.offset_top = STRIP_H
-	strip = PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = UI.WARN
-	strip.add_theme_stylebox_override("panel", sb)
-	var l := UI.label("MOBILE-FRIENDLY TEST COPY", 14, Color(0.12, 0.09, 0.02))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	strip.add_child(l)
-	add_child(strip)
-	strip.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	strip.offset_bottom = STRIP_H
 
 func show_menu() -> void:
 	_choose_layout()
@@ -119,7 +100,6 @@ func show_menu() -> void:
 	var sw := UI.button("Switch to the desktop version" if phone else "Switch to the mobile version", 16)
 	sw.pressed.connect(_switch_layout)
 	v.add_child(sw)
-	v.add_child(UI.label("Mobile-friendly test copy, not the live game. Feedback given here stays on this device and is not sent.", 14, UI.MUTED))
 
 func _show_disclaimer() -> void:
 	super()
