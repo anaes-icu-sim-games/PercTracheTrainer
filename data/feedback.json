@@ -103,6 +103,36 @@
         "id": "emergency",
         "text": "Emergency drills"
       }
+    ],
+    "version_question": "Which version of the trainer have you tried?",
+    "version_options": [
+      {
+        "id": "mobile",
+        "text": "Mobile (phone)"
+      },
+      {
+        "id": "desktop",
+        "text": "Desktop (computer or tablet)"
+      },
+      {
+        "id": "both",
+        "text": "Both"
+      }
+    ],
+    "version_compare_question": "How did the two versions compare?",
+    "version_compare_options": [
+      {
+        "id": "mobile",
+        "text": "Mobile was better"
+      },
+      {
+        "id": "desktop",
+        "text": "Desktop was better"
+      },
+      {
+        "id": "equal",
+        "text": "They were equal"
+      }
     ]
   }
 }

@@ -441,6 +441,7 @@ func _checklist(items: Array, done_text: String, on_done: Callable) -> void:
 		cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cb.add_theme_font_size_override("font_size", 15)
+		UI.style_tick_box(cb)
 		controls.add_child(cb)
 		check_boxes.append([cb, it])
 	_add_button(done_text, func(): _score_checklist(on_done))
@@ -543,13 +544,13 @@ func _go_pulse() -> void:
 
 func _feel_pulse() -> void:
 	pulse_checked = true
-	var found := patient.has("pulsatile")
-	_log("bad" if found else "good", "Palpated for pulsation: " + _pulse_finding())
+	# What is felt is reported plainly: saying what it means is the learner's next decision, and
+	# finding a vessel is not an error.
+	_log("good", "Palpated for pulsation: " + _pulse_finding())
 	UI.clear_children(controls)
 	instruction.text = "What you feel: " + _pulse_finding()
+	instruction.add_theme_color_override("font_color", UI.TEXT)
 	_set_status("")
-	if found:
-		instruction.add_theme_color_override("font_color", UI.BAD)
 	_set_task("Decide: is it safe to go on with a percutaneous tracheostomy?", "")
 	_add_button("Go on and choose the needle site", _pulse_continue)
 	_add_button("Abandon the percutaneous tracheostomy and refer for a surgical tracheostomy", _pulse_abandon)
@@ -781,11 +782,12 @@ func _go_prep() -> void:
 	ett_cuff_panel = UI.panel(UI.GOOD)
 	var cv := UI.vbox(8)
 	ett_cuff_panel.add_child(cv)
-	ett_cuff_state = UI.label("", 20, Color(1, 1, 1))
+	ett_cuff_state = UI.label("", 18, Color(1, 1, 1))
 	cv.add_child(ett_cuff_state)
 	ett_cuff_btn = Button.new()
-	ett_cuff_btn.add_theme_font_size_override("font_size", 22)
-	ett_cuff_btn.custom_minimum_size = Vector2(0, 56)
+	# Sized so that "ETT position agreed" is in view under it without scrolling.
+	ett_cuff_btn.add_theme_font_size_override("font_size", 20)
+	ett_cuff_btn.custom_minimum_size = Vector2(0, 44)
 	ett_cuff_btn.pressed.connect(_toggle_ett_cuff)
 	cv.add_child(ett_cuff_btn)
 	controls.add_child(ett_cuff_panel)
@@ -966,7 +968,11 @@ func _log_needle_events() -> void:
 			elif rating == "dangerous":
 				sev = "bad"
 			entry_label = str(entry["label"])
-			_log_once(key, sev, "Needle entered the airway wall %s (attempt %d). Skin site and tracheal entry differ because the needle is angled." % [entry["label"], attempts])
+			var entry_text := "Needle entered the airway wall %s (attempt %d)." % [entry["label"], attempts]
+			# A straight needle enters level with the skin mark, so there is no difference to explain.
+			if absf(angle) > 0.5 or absf(lat) > 0.5:
+				entry_text += " Skin site and tracheal entry differ because the needle is angled."
+			_log_once(key, sev, entry_text)
 			var ex := float(entry.get("x", 0.0))
 			var ml := str(model.midline_rating(ex))
 			if ml != "ok":
@@ -1620,10 +1626,14 @@ func _go_debrief() -> void:
 	var txt := "Hidden hazards: " + hz
 	if abandoned:
 		txt = "Percutaneous tracheostomy abandoned: pulsatile vessel over the track. Refer for surgical tracheostomy.\nHidden hazards: " + hz
-	txt += "\nSkin site was nearest the interspace between rings %d and %d." % [int(near["k"]), int(near["k"]) + 1]
-	if entry_label != "":
-		txt += "\nFinal tracheal entry: " + entry_label + "."
-	txt += "\nNeedle attempts: %d. Landmark misses: %d." % [attempts, lm_misses]
+	# Abandoning comes before the site is chosen, so there is no site or needle to report.
+	if abandoned:
+		txt += "\nLandmark misses: %d." % lm_misses
+	else:
+		txt += "\nSkin site was nearest the interspace between rings %d and %d." % [int(near["k"]), int(near["k"]) + 1]
+		if entry_label != "":
+			txt += "\nFinal tracheal entry: " + entry_label + "."
+		txt += "\nNeedle attempts: %d. Landmark misses: %d." % [attempts, lm_misses]
 	if _is_twist() and sleeve_lost:
 		txt += "\nThe silicone sleeve came off the inserter in this run."
 	var p := UI.panel()
@@ -1642,10 +1652,10 @@ func _go_debrief() -> void:
 		"landmark_misses": lm_misses,
 		"site_clue_used": clue_used,
 		"suction": suction.keys(),
-		"skin_interspace": int(near["k"]),
+		"skin_interspace": null if abandoned else int(near["k"]),
 		"entry": entry_label,
 		"final_angle_deg": snappedf(final_angle, 0.1),
-		"needle_attempts": attempts,
+		"needle_attempts": 0 if abandoned else attempts,
 		"incision": incision,
 		"max_stoma_fr": snappedf(max_stoma_fr, 0.1),
 		"sleeve_lost": sleeve_lost,

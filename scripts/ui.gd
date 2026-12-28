@@ -125,3 +125,31 @@ static func clear_children(node: Node) -> void:
 	for c in node.get_children():
 		node.remove_child(c)
 		c.queue_free()
+
+static var _tick_images := {}
+
+static func style_tick_box(cb: CheckBox, px: int = 22) -> void:
+	## Godot's own empty tick box is dark grey and disappears on this background.
+	for st in ["", "_disabled"]:
+		cb.add_theme_icon_override("unchecked" + st, _tick_image(false, px))
+		cb.add_theme_icon_override("checked" + st, _tick_image(true, px))
+	cb.add_theme_constant_override("h_separation", 10)
+
+static func _tick_image(on: bool, px: int) -> ImageTexture:
+	## Drawn larger than it is shown, so it stays sharp on a dense screen.
+	var key := "%s%d" % [on, px]
+	if not _tick_images.has(key):
+		var n := 84
+		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+		img.fill(ACTION_EDGE)
+		img.fill_rect(Rect2i(7, 7, n - 14, n - 14), ACTION if on else BG)
+		if on:
+			for i in range(46):
+				# Down to the elbow of the tick, then up to its tip.
+				var at := Vector2i(18 + i, 42 + i) if i < 16 else Vector2i(18 + i, 58 - (i - 16))
+				img.fill_rect(Rect2i(at, Vector2i(9, 9)), Color.WHITE)
+		img.generate_mipmaps()
+		var t := ImageTexture.create_from_image(img)
+		t.set_size_override(Vector2i(px, px))
+		_tick_images[key] = t
+	return _tick_images[key]

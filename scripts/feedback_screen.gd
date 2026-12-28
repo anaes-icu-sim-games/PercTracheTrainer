@@ -110,6 +110,7 @@ func _build_post() -> void:
 			var cb := CheckBox.new()
 			cb.text = str(opt["text"])
 			cb.add_theme_font_size_override("font_size", 18)
+			UI.style_tick_box(cb)
 			var oid := str(opt["id"])
 			cb.toggled.connect(func(on: bool):
 				if on:
@@ -118,6 +119,8 @@ func _build_post() -> void:
 					parts_tried.erase(oid))
 			row.add_child(cb)
 		body.add_child(row)
+	if p.has("version_options"):
+		_build_version_questions(p)
 	_question(str(p["confidence_question"]))
 	var nums := _range_values(1, 10)
 	body.add_child(_choice_row("confidence", nums, nums, false))
@@ -142,6 +145,22 @@ func _build_post() -> void:
 		body.add_child(te)
 		text_boxes[str(ft["id"])] = te
 	_footer("Send feedback", "Cancel")
+
+func _option_row(key: String, options: Array) -> Control:
+	return _choice_row(key, options.map(func(o): return o["text"]), options.map(func(o): return o["id"]), true)
+
+## Mobile, desktop or both. Only someone who has tried both is asked to compare them.
+func _build_version_questions(p: Dictionary) -> void:
+	_question(str(p["version_question"]))
+	var which := _option_row("version_tried", p["version_options"])
+	body.add_child(which)
+	var compare := UI.vbox(8)
+	compare.add_child(UI.label(str(p["version_compare_question"]), 18))
+	compare.add_child(_option_row("version_better", p["version_compare_options"]))
+	compare.visible = false
+	body.add_child(compare)
+	for b in which.get_children():
+		b.toggled.connect(func(_on: bool): compare.visible = answers.get("version_tried", "") == "both")
 
 func _footer(ok_text: String, skip_text: String) -> void:
 	error_label = UI.label("", 16, UI.BAD)
@@ -180,6 +199,8 @@ func _submit() -> void:
 		texts[k] = (text_boxes[k] as TextEdit).text.strip_edges().left(max_len)
 	Session.record("post", {
 		"parts_tried": parts_tried.keys(),
+		"version_tried": answers.get("version_tried", null),
+		"version_better": answers.get("version_better", null) if answers.get("version_tried", "") == "both" else null,
 		"confidence": answers.get("confidence", null),
 		"likert": likert,
 		"free_text": texts,

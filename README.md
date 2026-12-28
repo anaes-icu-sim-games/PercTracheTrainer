@@ -18,7 +18,7 @@ Modes: **Procedure simulator** (spatial: palpate landmarks, mark the site, angle
 - `data/steps_tracoe_twist.json`: the TRACOE step list (same ids as `steps.json`).
 - `data/feedback.json`: the feedback questions and privacy notice.
 - `data/steps.json`: Blue Rhino steps, rationale, wrong-answer options, safety flags, source notes.
-- `data/sim.json`: ring spacing, tolerances, angle window and the one patient model in use (`patients`). The other variants (thyroid isthmus, vein, obese, innominate artery) are parked in `patients_later` and not shown; move one back into `patients` to re-enable it, and the game then shows a patient choice screen.
+- `data/sim.json`: ring spacing, tolerances, angle window and the patients in use (`patients`: standard anatomy, and a high-riding innominate artery where the right decision is to abandon). The other variants (thyroid isthmus, vein, obese) are parked in `patients_later` and not shown; move one back into `patients` to re-enable it. With more than one patient the game starts with a patient choice screen.
 - `data/emergencies.json`: scenarios as nodes. Vitals: `spo2` (%), `hr`, `sbp`/`dbp` (mmHg), `etco2` in **kPa** (0 = no trace), optional `rr` (breaths/min, default 14), optional `obst` (0 to 1: capnogram shape from normal to an obstructive shark fin; used in the bleeding scenarios when clot narrows the tube). The monitor shows a pleth and a capnogram waveform. A scenario with `sign` (`green` or `red`) and `sign_text` shows the NTSP bedhead sign and is listed under tracheostomy and laryngectomy emergencies; `source` is shown under the intro. Each node has text, vitals and choices; each choice has a quality (`good`, `acceptable`, `poor`, `dangerous`), feedback and a next node. A node with `"end"` finishes the scenario.
 - Set `review_status` in both files to a reviewed statement once signed off.
 
@@ -38,6 +38,7 @@ The simulator opens in 3D by default (toggle **3D view** in the top bar to retur
 - Tube insertion is a choice of technique (not interactive); the seated tube is drawn with a realistic curved shape (`trach_tube` in `sim.json`).
 - Controls: left-click to palpate or mark, right-drag to rotate, wheel to zoom, middle-drag to pan; Front / Side / Oblique / Below buttons.
 - With **Show cutaway** on, the skin turns see-through and the trachea is cut in the midline. The bronchoscope inset is rendered from a camera at the ETT tip.
+- `tools/check_game.tscn` checks the whole game automatically after a change: `Godot --headless --path . res://tools/check_game.tscn`. It opens every menu button and plays both techniques to the debrief in the desktop and mobile layouts, then prints `CHECK PASSED` or a list of problems.
 - `tools/snapshot.gd` renders test images: `Godot --path . --script res://tools/snapshot.gd -- <out_dir> <patient_id>`.
 
 ## Disclaimer
