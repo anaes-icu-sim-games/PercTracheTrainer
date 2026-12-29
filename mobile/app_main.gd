@@ -100,6 +100,11 @@ func show_menu() -> void:
 	var sw := UI.button("Switch to the desktop version" if phone else "Switch to the mobile version", 16)
 	sw.pressed.connect(_switch_layout)
 	v.add_child(sw)
+	v.move_child(sw, v.get_node("Disclaimer").get_index())   # the disclaimer stays last
+	# On a tablet, let a swipe that starts on a button or panel scroll the menu down to the disclaimer.
+	for c in v.find_children("*", "Control", true, false):
+		if c.mouse_filter == Control.MOUSE_FILTER_STOP:
+			c.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _show_disclaimer() -> void:
 	super()

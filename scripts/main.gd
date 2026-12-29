@@ -130,15 +130,7 @@ func show_menu() -> void:
 	v.add_child(_technique_row())
 
 	v.add_child(UI.label("Version %s" % str(ProjectSettings.get_setting("application/config/version", "1.0")).trim_suffix(".0"), 16, UI.MUTED))
-	var disc_data := _load_disclaimer()
-	var disc := UI.panel(Color(0.16, 0.20, 0.26))
-	var dv := UI.vbox(8)
-	dv.add_child(UI.label("Disclaimer: " + str(disc_data.get("short", "")), 15, UI.TEXT))
-	var disc_btn := UI.button("Read the full disclaimer and references", 16)
-	disc_btn.pressed.connect(func(): _show_disclaimer())
-	dv.add_child(disc_btn)
-	disc.add_child(dv)
-	v.add_child(disc)
+	v.add_child(UI.label("For education only. Follow local guidance. Full disclaimer below.", 16, UI.TEXT))
 
 	var sim := UI.button("Procedure simulator", 24)
 	sim.pressed.connect(func(): _show_sim())
@@ -170,6 +162,17 @@ func show_menu() -> void:
 			_show_feedback("pre"))
 		row.add_child(newp)
 		v.add_child(row)
+	# The disclaimer is the last item on the menu.
+	var disc_data := _load_disclaimer()
+	var disc := UI.panel(Color(0.16, 0.20, 0.26))
+	disc.name = "Disclaimer"
+	var dv := UI.vbox(8)
+	dv.add_child(UI.label("Disclaimer: " + str(disc_data.get("short", "")), 15, UI.TEXT))
+	var disc_btn := UI.button("Read the full disclaimer and references", 16)
+	disc_btn.pressed.connect(func(): _show_disclaimer())
+	dv.add_child(disc_btn)
+	disc.add_child(dv)
+	v.add_child(disc)
 
 	_show(m)
 
